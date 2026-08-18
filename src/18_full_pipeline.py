@@ -21,6 +21,7 @@ STEPS = [
     "src/05_build_indicators.py",
     "src/06_export_json.py",
     "src/07_build_charts.py",
+    "src/55_pne_outcomes.py",
     "src/16_data_requirements.py",
     "src/17_module_inventory.py",
 ]
