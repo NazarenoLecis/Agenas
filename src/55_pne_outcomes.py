@@ -243,6 +243,16 @@ def volume_indicator_record(indicator, edition):
     return record
 
 
+def is_facility_row(row):
+    region = clean_text(row.get("region"))
+    structure = clean_text(row.get("structure"))
+    if not region or region == "Italia":
+        return False
+    if not structure or structure.casefold() == "italia":
+        return False
+    return bool(row.get("structure_id") or row.get("structure_code") or row.get("structure_agenas_code") or structure)
+
+
 def success_rate(rate):
     number = parse_number(rate)
     if number is None:
@@ -296,12 +306,14 @@ def volume_trend_rows(records, indicator, edition, structure_by_id):
         if not isinstance(values, list):
             continue
         for item in values:
-            rows.append({
+            row = {
                 **meta,
                 **structure,
                 "year": int(parse_number(item.get("anno")) or 0),
                 "annual_volume": parse_number(item.get("n")),
-            })
+            }
+            if is_facility_row(row):
+                rows.append(row)
     return rows
 
 
@@ -420,7 +432,9 @@ def build_pne_outcomes():
         for record in records:
             if not nested_id(record, "struttura"):
                 continue
-            outcome_rows.append(outcome_row(record, indicator, edition, structure_by_id, volume_latest))
+            row = outcome_row(record, indicator, edition, structure_by_id, volume_latest)
+            if is_facility_row(row):
+                outcome_rows.append(row)
 
     outcomes = pd.DataFrame(outcome_rows)
     outcome_indicators = pd.DataFrame(indicator_rows)
