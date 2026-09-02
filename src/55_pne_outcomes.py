@@ -24,7 +24,10 @@ OUTCOME_TYPE_ID = "d8d6329d-798b-411f-98e0-f25bcd1595a4"
 STRUCTURE_DETAIL_TYPE_ID = "a9e2c21b-6ab2-4781-9575-12a9d6c69814"
 STRUCTURE_TREND_TYPE_ID = "d5b8188e-3c03-4a46-acff-21bbc2951970"
 PANCREAS_OUTCOME_CODE = 727
-PANCREAS_VOLUME_CODE = 728
+PANCREAS_RESECTION_VOLUME_CODE = 728
+OUTCOME_VOLUME_CODE_MAP = {
+    PANCREAS_OUTCOME_CODE: PANCREAS_RESECTION_VOLUME_CODE,
+}
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -186,6 +189,18 @@ def mortality_indicators(indicators):
     return sorted(rows, key=lambda row: parse_number(row.get("codice")) or 0)
 
 
+def is_volume_indicator(indicator):
+    description = clean_text(indicator.get("descr")).lower()
+    if description.startswith("proporzione"):
+        return False
+    return "volume" in description or "volumi" in description
+
+
+def volume_indicators(indicators):
+    rows = [row for row in indicators if is_volume_indicator(row)]
+    return sorted(rows, key=lambda row: parse_number(row.get("codice")) or 0)
+
+
 def indicator_key(code):
     return f"pne_{code}"
 
@@ -219,6 +234,13 @@ def indicator_record(indicator, edition):
         "outcome": "mortalita",
         "measure_note": "Mortalita osservata e aggiustata pubblicata da AGENAS PNE.",
     }
+
+
+def volume_indicator_record(indicator, edition):
+    record = indicator_record(indicator, edition)
+    record["outcome"] = "volume_attivita"
+    record["measure_note"] = "Volume annuo di ricoveri o interventi pubblicato da AGENAS PNE."
+    return record
 
 
 def success_rate(rate):
@@ -258,8 +280,9 @@ def outcome_row(record, indicator, edition, structure_by_id, volume_latest):
         "annual_volume_latest": None,
         "annual_volume_latest_year": None,
     }
-    if code == PANCREAS_OUTCOME_CODE and structure_id in volume_latest:
-        row.update(volume_latest[structure_id])
+    volume_code = OUTCOME_VOLUME_CODE_MAP.get(code)
+    if volume_code and (volume_code, structure_id) in volume_latest:
+        row.update(volume_latest[(volume_code, structure_id)])
     return row
 
 
@@ -286,14 +309,66 @@ def latest_volume_by_structure(volume_rows):
     out = {}
     for row in volume_rows:
         structure_id = row.get("structure_id")
+        indicator_code = row.get("indicator_code")
         year = parse_number(row.get("year")) or 0
-        current = out.get(structure_id)
+        key = (indicator_code, structure_id)
+        current = out.get(key)
         if not current or year > current["annual_volume_latest_year"]:
-            out[structure_id] = {
+            out[key] = {
                 "annual_volume_latest": row.get("annual_volume"),
                 "annual_volume_latest_year": year,
             }
     return out
+
+
+def latest_volume_rows_by_structure(volume_rows):
+    latest = {}
+    for row in volume_rows:
+        key = (row.get("indicator_code"), row.get("structure_id"))
+        year = parse_number(row.get("year")) or 0
+        current = latest.get(key)
+        if not current or year > (parse_number(current.get("year")) or 0):
+            latest[key] = row
+    return list(latest.values())
+
+
+def aggregate_volume_by_region_year(volume_rows):
+    grouped = {}
+    for row in volume_rows:
+        indicator_code = row.get("indicator_code")
+        year = parse_number(row.get("year"))
+        region = row.get("region")
+        volume = parse_number(row.get("annual_volume"))
+        if not indicator_code or year is None or volume is None:
+            continue
+        keys = [
+            (indicator_code, year, region, row.get("region_code")),
+            (indicator_code, year, "Italia", ""),
+        ]
+        for key in keys:
+            item = grouped.setdefault(
+                key,
+                {
+                    "indicator_key": row.get("indicator_key"),
+                    "indicator_code": indicator_code,
+                    "indicator_label": row.get("indicator_label"),
+                    "indicator_short_label": row.get("indicator_short_label"),
+                    "edition": row.get("edition"),
+                    "year": year,
+                    "region": key[2],
+                    "region_code": key[3],
+                    "annual_volume": 0,
+                    "structures": set(),
+                },
+            )
+            item["annual_volume"] += volume
+            if row.get("structure_id"):
+                item["structures"].add(row.get("structure_id"))
+    rows = []
+    for item in grouped.values():
+        item["structures"] = len(item["structures"])
+        rows.append(item)
+    return sorted(rows, key=lambda row: (row["indicator_code"], row["year"], row["region"]))
 
 
 def build_pne_outcomes():
@@ -309,17 +384,22 @@ def build_pne_outcomes():
     }
     structure_by_id = build_location_maps(session, edition_id)
 
-    volume_indicator = indicators_by_code[PANCREAS_VOLUME_CODE]
-    volume_records = fetch_all_pages(
-        session,
-        "/valori/by",
-        {
-            "edizione": edition_id,
-            "indicatore": volume_indicator.get("id"),
-            "type": STRUCTURE_TREND_TYPE_ID,
-        },
-    )
-    volume_rows = volume_trend_rows(volume_records, volume_indicator, edition, structure_by_id)
+    volume_rows = []
+    volume_indicator_rows = []
+    for volume_indicator in volume_indicators(indicators):
+        records = fetch_all_pages(
+            session,
+            "/valori/by",
+            {
+                "edizione": edition_id,
+                "indicatore": volume_indicator.get("id"),
+                "type": STRUCTURE_TREND_TYPE_ID,
+            },
+        )
+        if not records:
+            continue
+        volume_indicator_rows.append(volume_indicator_record(volume_indicator, edition))
+        volume_rows.extend(volume_trend_rows(records, volume_indicator, edition, structure_by_id))
     volume_latest = latest_volume_by_structure(volume_rows)
 
     outcome_rows = []
@@ -344,11 +424,17 @@ def build_pne_outcomes():
 
     outcomes = pd.DataFrame(outcome_rows)
     outcome_indicators = pd.DataFrame(indicator_rows)
-    volume_trend = pd.DataFrame(volume_rows)
-    return outcomes, volume_trend, outcome_indicators
+    legacy_volume_trend = pd.DataFrame([
+        row for row in volume_rows
+        if row.get("indicator_code") == PANCREAS_RESECTION_VOLUME_CODE
+    ])
+    volume_structure_latest = pd.DataFrame(latest_volume_rows_by_structure(volume_rows))
+    volume_region_year = pd.DataFrame(aggregate_volume_by_region_year(volume_rows))
+    volume_indicator_table = pd.DataFrame(volume_indicator_rows)
+    return outcomes, legacy_volume_trend, outcome_indicators, volume_indicator_table, volume_structure_latest, volume_region_year
 
 
-def write_outputs(outcomes, volume_trend, outcome_indicators):
+def write_outputs(outcomes, volume_trend, outcome_indicators, volume_indicators_table, volume_structure_latest, volume_region_year):
     processed_folder = ensure_folder(get_path("data/processed/pne"))
     output_folder = ensure_folder(get_path("outputs/tables"))
     dashboard_folder = ensure_folder(get_path("outputs/dashboard_data"))
@@ -356,6 +442,9 @@ def write_outputs(outcomes, volume_trend, outcome_indicators):
         "pne_hospital_outcomes": outcomes,
         "pne_hospital_outcome_volume_trend": volume_trend,
         "pne_outcome_indicators": outcome_indicators,
+        "pne_volume_indicators": volume_indicators_table,
+        "pne_activity_volume_structure_latest": volume_structure_latest,
+        "pne_activity_volume_region_year": volume_region_year,
     }
     written = {}
     for name, table in tables.items():
@@ -374,13 +463,16 @@ def write_outputs(outcomes, volume_trend, outcome_indicators):
 
 
 def main():
-    outcomes, volume_trend, outcome_indicators = build_pne_outcomes()
-    written = write_outputs(outcomes, volume_trend, outcome_indicators)
+    outcomes, volume_trend, outcome_indicators, volume_indicators_table, volume_structure_latest, volume_region_year = build_pne_outcomes()
+    written = write_outputs(outcomes, volume_trend, outcome_indicators, volume_indicators_table, volume_structure_latest, volume_region_year)
     for name, paths in written.items():
         print(name, paths["output"]["csv"])
     print("pne_outcome_rows", len(outcomes))
     print("pne_volume_trend_rows", len(volume_trend))
     print("pne_indicators", len(outcome_indicators))
+    print("pne_volume_indicators", len(volume_indicators_table))
+    print("pne_volume_structure_latest_rows", len(volume_structure_latest))
+    print("pne_volume_region_year_rows", len(volume_region_year))
     return 0
 
 

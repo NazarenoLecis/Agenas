@@ -10,6 +10,7 @@ Per gli output pubblici del progetto, CSV e JSON sono i formati obbligatori.
 
 from pathlib import Path
 import json
+import math
 import pandas as pd
 from pandas.errors import EmptyDataError
 
@@ -67,6 +68,19 @@ def write_csv_json_pair(df, folder, stem):
     return {"csv": csv_path, "json": json_path}
 
 
+def json_safe(value):
+    """
+    Converte NaN e infiniti in null prima della scrittura JSON.
+    """
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    if isinstance(value, list):
+        return [json_safe(item) for item in value]
+    if isinstance(value, dict):
+        return {key: json_safe(item) for key, item in value.items()}
+    return value
+
+
 def write_json_object(data, path):
     """
     Salva un oggetto Python come JSON leggibile.
@@ -74,5 +88,5 @@ def write_json_object(data, path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as file:
-        json.dump(data, file, ensure_ascii=False, indent=2)
+        json.dump(json_safe(data), file, ensure_ascii=False, indent=2, allow_nan=False)
     return path
