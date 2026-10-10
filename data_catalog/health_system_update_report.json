@@ -1,0 +1,3022 @@
+{
+  "generated_at": "2026-10-10T12:39:02+00:00",
+  "problems_fixed": [
+    "R2 was older than the website fallback; sanita-italia was missing from the automatic upload paths.",
+    "Earlier healthcare activity used population 2026: regional population and GDP now match the numerator year; missing years stay null.",
+    "PS access totals were joined by Agenas code only. Institution and year are now included; identical repeats are removed.",
+    "The weighted waiting-time helper included bookings without an observed wait in its denominator.",
+    "Masked discharge cells were converted to zero: missing cells now stay null, and incomplete totals do not generate discharge percentages.",
+    "The economic mobility Sankey inferred bilateral links from net balances. It now uses the published compensation mechanism.",
+    "Outdated physician tables were replaced by current regional and category APIs; detailed historical specialties are labelled separately.",
+    "Missing metadata, inconsistent KPI row counts, source caption whitespace, duplicate credits and delayed loading fallbacks were corrected."
+  ],
+  "additional_observations": 17225,
+  "indicators": [
+    {
+      "id": "public_gdp",
+      "label": "Spesa sanitaria pubblica / PIL",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "% GDP",
+      "source_url": "https://api.worldbank.org/v2/country/ITA;DEU;FRA;ESP/indicator/SH.XPD.GHED.GD.ZS?format=json&per_page=20000&date=2000%3A2026",
+      "numerator": "Spesa sanitaria pubblica interna corrente",
+      "denominator": "PIL nominale",
+      "validation_status": "validated"
+    },
+    {
+      "id": "out_of_pocket",
+      "label": "Spesa diretta delle famiglie / spesa sanitaria",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "%",
+      "source_url": "https://api.worldbank.org/v2/country/ITA;DEU;FRA;ESP/indicator/SH.XPD.OOPC.CH.ZS?format=json&per_page=20000&date=2000%3A2026",
+      "numerator": "Spesa diretta delle famiglie in percentuale della spesa sanitaria corrente totale.",
+      "denominator": "Spesa sanitaria corrente totale",
+      "validation_status": "validated"
+    },
+    {
+      "id": "public_ppp_over65",
+      "label": "Spesa pubblica PPP per residente 65+",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "current international $ / 65+ resident",
+      "source_url": "https://api.worldbank.org/v2/country/ITA;DEU;FRA;ESP/indicator/SH.XPD.GHED.PP.CD?format=json&per_page=20000&date=2000%3A2026",
+      "numerator": "Spesa sanitaria pubblica interna totale PPP",
+      "denominator": "Residenti 65+ nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "public_ppp_over65_index",
+      "label": "Spesa pubblica PPP per 65+ - indice 2000 = 100",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "2000 = 100",
+      "source_url": "https://api.worldbank.org/v2/country/ITA;DEU;FRA;ESP/indicator/SH.XPD.GHED.PP.CD?format=json&per_page=20000&date=2000%3A2026",
+      "numerator": "Spesa sanitaria pubblica PPP per residente 65+",
+      "denominator": "Valore della stessa serie nel 2000",
+      "validation_status": "validated"
+    },
+    {
+      "id": "compulsory_real_per_capita",
+      "label": "Spesa dei regimi pubblici e obbligatori - euro reali per abitante",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "2015 EUR / resident",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?lang=EN&sinceTimePeriod=2000&geo=IT&icha11_hf=HF1&unit=EUR_HAB_KP15",
+      "numerator": "Spesa HF1 a prezzi 2015",
+      "denominator": "Popolazione residente nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "financing_composition",
+      "label": "Finanziamento sanitario per tipo di assistenza",
+      "period": [
+        2000,
+        2025
+      ],
+      "unit": "million current EUR",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hchf?lang=EN&sinceTimePeriod=2000&geo=IT&unit=MIO_EUR",
+      "numerator": "Spesa corrente per funzione e regime",
+      "denominator": "Nessuno (importi); totale della stessa funzione per le quote",
+      "validation_status": "validated"
+    },
+    {
+      "id": "workforce_PHYS_PRACT",
+      "label": "Medici praticanti per 1.000 abitanti",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "per 1,000 residents",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=IT&unit=P_HTHAB",
+      "numerator": "Medici praticanti",
+      "denominator": "Popolazione residente nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "workforce_PHYS_PACT",
+      "label": "Medici professionalmente attivi per 1.000 abitanti",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "per 1,000 residents",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=IT&unit=P_HTHAB",
+      "numerator": "Medici professionalmente attivi",
+      "denominator": "Popolazione residente nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "workforce_PHYS_LIC",
+      "label": "Medici abilitati per 1.000 abitanti",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "per 1,000 residents",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=IT&unit=P_HTHAB",
+      "numerator": "Medici abilitati",
+      "denominator": "Popolazione residente nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "workforce_NRS_PRACT",
+      "label": "Infermieri praticanti per 1.000 abitanti",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "per 1,000 residents",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=IT&unit=P_HTHAB",
+      "numerator": "Infermieri praticanti",
+      "denominator": "Popolazione residente nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "workforce_NRS_PACT",
+      "label": "Infermieri professionalmente attivi per 1.000 abitanti",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "per 1,000 residents",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=IT&unit=P_HTHAB",
+      "numerator": "Infermieri professionalmente attivi",
+      "denominator": "Popolazione residente nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "workforce_NRS_LIC",
+      "label": "Infermieri abilitati per 1.000 abitanti",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "per 1,000 residents",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=IT&unit=P_HTHAB",
+      "numerator": "Infermieri abilitati",
+      "denominator": "Popolazione residente nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "unmet_medical_needs",
+      "label": "Bisogni di cure mediche non soddisfatti",
+      "period": [
+        2008,
+        2025
+      ],
+      "unit": "% population aged 16+",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_08?lang=EN&sinceTimePeriod=2000&geo=IT&age=Y_GE16&sex=T",
+      "numerator": "Persone con bisogno medico non soddisfatto",
+      "denominator": "Popolazione 16+ del quintile selezionato",
+      "validation_status": "validated"
+    },
+    {
+      "id": "avoidable_TRT",
+      "label": "Mortalita trattabile",
+      "period": [
+        2011,
+        2023
+      ],
+      "unit": "age-standardised deaths / 100,000",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_apr?lang=EN&sinceTimePeriod=2000&geo=IT&sex=T&unit=RT&icd10=TOTAL",
+      "numerator": "Decessi per cause mortalita trattabile",
+      "denominator": "Popolazione europea standard 2013, eta inferiori a 75 anni",
+      "validation_status": "validated"
+    },
+    {
+      "id": "avoidable_PRVT",
+      "label": "Mortalita prevenibile",
+      "period": [
+        2011,
+        2023
+      ],
+      "unit": "age-standardised deaths / 100,000",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_apr?lang=EN&sinceTimePeriod=2000&geo=IT&sex=T&unit=RT&icd10=TOTAL",
+      "numerator": "Decessi per cause mortalita prevenibile",
+      "denominator": "Popolazione europea standard 2013, eta inferiori a 75 anni",
+      "validation_status": "validated"
+    },
+    {
+      "id": "community_planned",
+      "label": "Case della Comunita programmate",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "number",
+      "source_url": "https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf",
+      "numerator": "Case della Comunita nella programmazione regionale CIS ed extra CIS.",
+      "denominator": "Nessuno (conteggio delle strutture o dei posti letto)",
+      "validation_status": "validated"
+    },
+    {
+      "id": "community_any_service",
+      "label": "Case della Comunita con almeno un servizio",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "number",
+      "source_url": "https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf",
+      "numerator": "Strutture assimilabili a CdC con almeno un servizio attivo.",
+      "denominator": "Nessuno (conteggio delle strutture o dei posti letto)",
+      "validation_status": "validated"
+    },
+    {
+      "id": "community_full",
+      "label": "Case della Comunita con tutti i servizi obbligatori",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "number",
+      "source_url": "https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf",
+      "numerator": "Tutti i servizi obbligatori attivi, inclusa presenza medica e infermieristica secondo DM 77.",
+      "denominator": "Nessuno (conteggio delle strutture o dei posti letto)",
+      "validation_status": "validated"
+    },
+    {
+      "id": "community_hospital_active",
+      "label": "Ospedali di Comunita attivi",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "number",
+      "source_url": "https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf",
+      "numerator": "Ospedali di Comunita dichiarati attivi, CIS ed extra CIS.",
+      "denominator": "Nessuno (conteggio delle strutture o dei posti letto)",
+      "validation_status": "validated"
+    },
+    {
+      "id": "community_hospital_beds",
+      "label": "Posti letto attivi negli Ospedali di Comunita",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "beds",
+      "source_url": "https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf",
+      "numerator": "Posti letto dichiarati attivi negli OdC, CIS ed extra CIS.",
+      "denominator": "Nessuno (conteggio delle strutture o dei posti letto)",
+      "validation_status": "validated"
+    },
+    {
+      "id": "fse_citizen_use",
+      "label": "FSE - accesso dei cittadini negli ultimi 90 giorni",
+      "period": [
+        2026,
+        2026
+      ],
+      "unit": "%",
+      "source_url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/usage/IU1.3",
+      "numerator": "Cittadini che hanno utilizzato il Fascicolo Sanitario Elettronico nei 90 giorni precedenti alla data di rilevazione",
+      "denominator": "Assistiti con almeno un documento negli stessi 90 giorni",
+      "validation_status": "validated"
+    },
+    {
+      "id": "fse_consent",
+      "label": "FSE - consenso alla consultazione",
+      "period": [
+        2026,
+        2026
+      ],
+      "unit": "%",
+      "source_url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/usage/IU1.1",
+      "numerator": "Cittadini che hanno espresso il consenso alla consultazione dei propri documenti",
+      "denominator": "Totale degli assistiti regionali",
+      "validation_status": "validated"
+    },
+    {
+      "id": "fse_gp_upload",
+      "label": "FSE - alimentazione da medici di famiglia e pediatri",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "%",
+      "source_url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/usage/2",
+      "numerator": "MMG e PLS che hanno effettuato almeno un'operazione di alimentazione sul Fascicolo Sanitario Elettronico - Cruscotto FSE – indicatore 2 del decreto 8 agosto 2022 e s.m.i. (D.M. Riparto)",
+      "denominator": "MMG e PLS titolari",
+      "validation_status": "validated"
+    },
+    {
+      "id": "fse_specialist_enabled",
+      "label": "FSE - specialisti abilitati",
+      "period": [
+        2026,
+        2026
+      ],
+      "unit": "%",
+      "source_url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/usage/IU3.3",
+      "numerator": "Medici specialisti delle aziende sanitarie abilitati al FSE",
+      "denominator": "Specialisti dipendenti delle aziende sanitarie pubbliche",
+      "validation_status": "validated"
+    },
+    {
+      "id": "fse_document_availability",
+      "label": "FSE - tipologie di documenti disponibili",
+      "period": [
+        2025,
+        2026
+      ],
+      "unit": "% document types",
+      "source_url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents",
+      "numerator": "Tipologie disponibili",
+      "denominator": "Tipologie gia disciplinate nella categoria della fonte (20)",
+      "validation_status": "validated"
+    },
+    {
+      "id": "screening_cervical_adherence",
+      "label": "Screening cervicale - adesione corretta",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "%",
+      "source_url": "https://www.osservatorionazionalescreening.it/content/la-diffusione-degli-screening-oncologici-italia-nel-2025",
+      "numerator": "Persone rispondenti allo screening",
+      "denominator": "Invitati al netto delle esclusioni dopo l'invito",
+      "validation_status": "source_transcription_checked"
+    },
+    {
+      "id": "screening_cervical_coverage",
+      "label": "Screening cervicale - copertura da esami",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "%",
+      "source_url": "https://www.osservatorionazionalescreening.it/content/la-diffusione-degli-screening-oncologici-italia-nel-2025",
+      "numerator": "Persone rispondenti allo screening",
+      "denominator": "Aventi diritto al netto delle esclusioni prima dell'invito",
+      "validation_status": "source_transcription_checked"
+    },
+    {
+      "id": "screening_breast_adherence",
+      "label": "Screening mammografico - adesione corretta",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "%",
+      "source_url": "https://www.osservatorionazionalescreening.it/content/la-diffusione-degli-screening-oncologici-italia-nel-2025",
+      "numerator": "Persone rispondenti allo screening",
+      "denominator": "Invitati al netto delle esclusioni dopo l'invito",
+      "validation_status": "source_transcription_checked"
+    },
+    {
+      "id": "screening_breast_coverage",
+      "label": "Screening mammografico - copertura da esami",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "%",
+      "source_url": "https://www.osservatorionazionalescreening.it/content/la-diffusione-degli-screening-oncologici-italia-nel-2025",
+      "numerator": "Persone rispondenti allo screening",
+      "denominator": "Aventi diritto al netto delle esclusioni prima dell'invito",
+      "validation_status": "source_transcription_checked"
+    },
+    {
+      "id": "screening_colorectal_adherence",
+      "label": "Screening colorettale - adesione corretta",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "%",
+      "source_url": "https://www.osservatorionazionalescreening.it/content/la-diffusione-degli-screening-oncologici-italia-nel-2025",
+      "numerator": "Persone rispondenti allo screening",
+      "denominator": "Invitati al netto delle esclusioni dopo l'invito",
+      "validation_status": "source_transcription_checked"
+    },
+    {
+      "id": "screening_colorectal_coverage",
+      "label": "Screening colorettale - copertura da esami",
+      "period": [
+        2025,
+        2025
+      ],
+      "unit": "%",
+      "source_url": "https://www.osservatorionazionalescreening.it/content/la-diffusione-degli-screening-oncologici-italia-nel-2025",
+      "numerator": "Persone rispondenti allo screening",
+      "denominator": "Aventi diritto al netto delle esclusioni prima dell'invito",
+      "validation_status": "source_transcription_checked"
+    },
+    {
+      "id": "lea_prevention",
+      "label": "LEA - Prevenzione",
+      "period": [
+        2024,
+        2024
+      ],
+      "unit": "points / 100",
+      "source_url": "https://www.salute.gov.it/new/sites/default/files/sintesi_CORE_NSG_2024.pdf",
+      "numerator": "Punteggio medio ponderato degli indicatori CORE della macroarea",
+      "denominator": "Scala di valutazione NSG 0-100",
+      "validation_status": "source_transcription_checked"
+    },
+    {
+      "id": "lea_district",
+      "label": "LEA - Assistenza distrettuale",
+      "period": [
+        2024,
+        2024
+      ],
+      "unit": "points / 100",
+      "source_url": "https://www.salute.gov.it/new/sites/default/files/sintesi_CORE_NSG_2024.pdf",
+      "numerator": "Punteggio medio ponderato degli indicatori CORE della macroarea",
+      "denominator": "Scala di valutazione NSG 0-100",
+      "validation_status": "source_transcription_checked"
+    },
+    {
+      "id": "lea_hospital",
+      "label": "LEA - Assistenza ospedaliera",
+      "period": [
+        2024,
+        2024
+      ],
+      "unit": "points / 100",
+      "source_url": "https://www.salute.gov.it/new/sites/default/files/sintesi_CORE_NSG_2024.pdf",
+      "numerator": "Punteggio medio ponderato degli indicatori CORE della macroarea",
+      "denominator": "Scala di valutazione NSG 0-100",
+      "validation_status": "source_transcription_checked"
+    },
+    {
+      "id": "regional_workforce_OC221",
+      "label": "Medici per regione",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "per 1,000 residents",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_physreg?geo=ITC1&geo=ITC2&geo=ITC3&geo=ITC4&geo=ITH1&geo=ITH2&geo=ITH3&geo=ITH4&geo=ITH5&geo=ITI1&geo=ITI2&geo=ITI3&geo=ITI4&geo=ITF1&geo=ITF2&geo=ITF3&geo=ITF4&geo=ITF5&geo=ITF6&geo=ITG1&geo=ITG2&geo=IT&unit=P_HTHAB&sinceTimePeriod=2000",
+      "numerator": "Medici per regione",
+      "denominator": "Residenti nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "regional_workforce_OC222_322",
+      "label": "Infermieri e ostetriche per regione - storico",
+      "period": [
+        2008,
+        2016
+      ],
+      "unit": "per 1,000 residents",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prsrg?geo=ITC1&geo=ITC2&geo=ITC3&geo=ITC4&geo=ITH1&geo=ITH2&geo=ITH3&geo=ITH4&geo=ITH5&geo=ITI1&geo=ITI2&geo=ITI3&geo=ITI4&geo=ITF1&geo=ITF2&geo=ITF3&geo=ITF4&geo=ITF5&geo=ITF6&geo=ITG1&geo=ITG2&geo=IT&unit=P_HTHAB&sinceTimePeriod=2000",
+      "numerator": "Infermieri e ostetriche per regione - storico",
+      "denominator": "Residenti nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "medical_specialty",
+      "label": "Medici per specializzazione dettagliata - storico",
+      "period": [
+        2000,
+        2021
+      ],
+      "unit": "per 1,000 residents",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_spec",
+      "numerator": "Medici della specializzazione selezionata",
+      "denominator": "Popolazione residente nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "medical_category",
+      "label": "Medici per categoria - medicina generale e specialisti",
+      "period": [
+        2000,
+        2024
+      ],
+      "unit": "per 1,000 residents",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_physcat",
+      "numerator": "Medici della categoria selezionata",
+      "denominator": "Popolazione residente nello stesso anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "high_volume_728",
+      "label": "Interventi in centri ad alto volume - Resezioni pancreatiche - protocollo PNE 2025",
+      "period": [
+        2024,
+        2024
+      ],
+      "unit": "%",
+      "source_url": "https://pne.agenas.it/assets/documentation/report/agenas_pne_report_2025.pdf",
+      "numerator": "Interventi in strutture oltre la soglia specifica",
+      "denominator": "Tutti gli interventi della stessa procedura e anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "high_volume_107",
+      "label": "Interventi in centri ad alto volume - Mammella - tumore maligno",
+      "period": [
+        2024,
+        2024
+      ],
+      "unit": "%",
+      "source_url": "https://pne.agenas.it/assets/documentation/report/agenas_pne_report_2025.pdf",
+      "numerator": "Interventi in strutture oltre la soglia specifica",
+      "denominator": "Tutti gli interventi della stessa procedura e anno",
+      "validation_status": "validated"
+    },
+    {
+      "id": "high_volume_104",
+      "label": "Interventi in centri ad alto volume - Colon - tumore maligno, interventi isolati",
+      "period": [
+        2024,
+        2024
+      ],
+      "unit": "%",
+      "source_url": "https://pne.agenas.it/assets/documentation/report/agenas_pne_report_2025.pdf",
+      "numerator": "Interventi in strutture oltre la soglia specifica",
+      "denominator": "Tutti gli interventi della stessa procedura e anno",
+      "validation_status": "validated"
+    }
+  ],
+  "new_sources": [
+    {
+      "id": "SH.XPD.GHED.GD.ZS",
+      "provider": "WHO GHED / World Bank",
+      "url": "https://api.worldbank.org/v2/country/ITA;DEU;FRA;ESP/indicator/SH.XPD.GHED.GD.ZS?format=json&per_page=20000&date=2000%3A2026",
+      "extracted_at": "2026-10-10T11:55:21+00:00",
+      "sha256": "7178fef44053c8e68dd8ff32d36f4891fea690cfb5d3b38f55c57e3a7b1e5b25",
+      "bytes": 25293,
+      "source_updated_at": "2026-10-08"
+    },
+    {
+      "id": "SH.XPD.OOPC.CH.ZS",
+      "provider": "WHO GHED / World Bank",
+      "url": "https://api.worldbank.org/v2/country/ITA;DEU;FRA;ESP/indicator/SH.XPD.OOPC.CH.ZS?format=json&per_page=20000&date=2000%3A2026",
+      "extracted_at": "2026-10-10T11:55:21+00:00",
+      "sha256": "dbe58078d187f1616ff41b5ecb5491b10c693e5d037f51ca6d9df0fce21bbc66",
+      "bytes": 25595,
+      "source_updated_at": "2026-10-08"
+    },
+    {
+      "id": "SH.XPD.GHED.PP.CD",
+      "provider": "WHO GHED / World Bank",
+      "url": "https://api.worldbank.org/v2/country/ITA;DEU;FRA;ESP/indicator/SH.XPD.GHED.PP.CD?format=json&per_page=20000&date=2000%3A2026",
+      "extracted_at": "2026-10-10T11:55:21+00:00",
+      "sha256": "57f01272edb783b39c134c90d1f09c3ffd427b12a43cb21d390b3303156d7b30",
+      "bytes": 29087,
+      "source_updated_at": "2026-10-08"
+    },
+    {
+      "id": "SP.POP.65UP.TO.ZS",
+      "provider": "World Bank population estimates",
+      "url": "https://api.worldbank.org/v2/country/ITA;DEU;FRA;ESP/indicator/SP.POP.65UP.TO.ZS?format=json&per_page=20000&date=2000%3A2026",
+      "extracted_at": "2026-10-10T11:55:21+00:00",
+      "sha256": "14dc1dba838a07c515bb3f84898350625cca9f3db58ba68281e67914f39a570d",
+      "bytes": 25430,
+      "source_updated_at": "2026-10-08"
+    },
+    {
+      "id": "hlth_sha11_hf_IT",
+      "provider": "Eurostat SHA 2011",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?lang=EN&sinceTimePeriod=2000&geo=IT&icha11_hf=HF1&unit=EUR_HAB_KP15",
+      "extracted_at": "2026-10-10T11:55:21+00:00",
+      "sha256": "cd7f8f842dbff2e672752243556a2203cbaab13d7016f05fb45271c02d656279",
+      "bytes": 3500,
+      "source_updated_at": "2026-10-01T23:00:00+0200"
+    },
+    {
+      "id": "hlth_sha11_hf_DE",
+      "provider": "Eurostat SHA 2011",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?lang=EN&sinceTimePeriod=2000&geo=DE&icha11_hf=HF1&unit=EUR_HAB_KP15",
+      "extracted_at": "2026-10-10T11:55:21+00:00",
+      "sha256": "c7d50cefb94bc4f2240652af3ce126b4b5b945dbb3384f3647a015aad879973c",
+      "bytes": 3622,
+      "source_updated_at": "2026-10-01T23:00:00+0200"
+    },
+    {
+      "id": "hlth_sha11_hf_FR",
+      "provider": "Eurostat SHA 2011",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?lang=EN&sinceTimePeriod=2000&geo=FR&icha11_hf=HF1&unit=EUR_HAB_KP15",
+      "extracted_at": "2026-10-10T11:55:22+00:00",
+      "sha256": "a327dcadbb87ae816602930534cd8205bbf0ec446d4f25e72818a423e2839044",
+      "bytes": 3629,
+      "source_updated_at": "2026-10-01T23:00:00+0200"
+    },
+    {
+      "id": "hlth_sha11_hf_ES",
+      "provider": "Eurostat SHA 2011",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?lang=EN&sinceTimePeriod=2000&geo=ES&icha11_hf=HF1&unit=EUR_HAB_KP15",
+      "extracted_at": "2026-10-10T11:55:22+00:00",
+      "sha256": "822627b04d7b601166c618903dc8bad727ca3aee1d1cc0d9b5acc24b950b5a4d",
+      "bytes": 3649,
+      "source_updated_at": "2026-10-01T23:00:00+0200"
+    },
+    {
+      "id": "hlth_sha11_hf_EU27_2020",
+      "provider": "Eurostat SHA 2011",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?lang=EN&sinceTimePeriod=2000&geo=EU27_2020&icha11_hf=HF1&unit=EUR_HAB_KP15",
+      "extracted_at": "2026-10-10T11:55:22+00:00",
+      "sha256": "55d1d63c99c9d8f3c1f0494617ce0277204f8e544faa33fd1b33aef0090f64af",
+      "bytes": 3520,
+      "source_updated_at": "2026-10-01T23:00:00+0200"
+    },
+    {
+      "id": "hlth_sha11_hchf_IT",
+      "provider": "Eurostat SHA 2011",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hchf?lang=EN&sinceTimePeriod=2000&geo=IT&unit=MIO_EUR",
+      "extracted_at": "2026-10-10T11:55:22+00:00",
+      "sha256": "9b8955e5c265912702487b7e120301e18e12029767f660abb22d984332194ea5",
+      "bytes": 41964,
+      "source_updated_at": "2026-10-01T23:00:00+0200"
+    },
+    {
+      "id": "hlth_sha11_hchf_DE",
+      "provider": "Eurostat SHA 2011",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hchf?lang=EN&sinceTimePeriod=2000&geo=DE&unit=MIO_EUR",
+      "extracted_at": "2026-10-10T11:55:23+00:00",
+      "sha256": "cfafa320bf17bdffcb66f278a4ca82e39ec54a276a57e9b143daa08cd4744cdf",
+      "bytes": 70518,
+      "source_updated_at": "2026-10-01T23:00:00+0200"
+    },
+    {
+      "id": "hlth_sha11_hchf_FR",
+      "provider": "Eurostat SHA 2011",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hchf?lang=EN&sinceTimePeriod=2000&geo=FR&unit=MIO_EUR",
+      "extracted_at": "2026-10-10T11:55:23+00:00",
+      "sha256": "b788e9df4231625457e8a2d35ffa1d4bf0370c1481f81f5b9ea375975cdca662",
+      "bytes": 47206,
+      "source_updated_at": "2026-10-01T23:00:00+0200"
+    },
+    {
+      "id": "hlth_sha11_hchf_ES",
+      "provider": "Eurostat SHA 2011",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hchf?lang=EN&sinceTimePeriod=2000&geo=ES&unit=MIO_EUR",
+      "extracted_at": "2026-10-10T11:55:23+00:00",
+      "sha256": "ac3110933c9dc9529cd48ab2e69e92765c129bd4acfd7a6a644943c1d63d65dc",
+      "bytes": 57647,
+      "source_updated_at": "2026-10-01T23:00:00+0200"
+    },
+    {
+      "id": "hlth_sha11_hchf_EU27_2020",
+      "provider": "Eurostat SHA 2011",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hchf?lang=EN&sinceTimePeriod=2000&geo=EU27_2020&unit=MIO_EUR",
+      "extracted_at": "2026-10-10T11:55:23+00:00",
+      "sha256": "ae7e77db24522142ba9ea789d31e44d91dd111db0888d6034a6395e8c1230b85",
+      "bytes": 14402,
+      "source_updated_at": "2026-10-01T23:00:00+0200"
+    },
+    {
+      "id": "hlth_rs_prs2_IT",
+      "provider": "Eurostat / OECD / WHO joint collection",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=IT&unit=P_HTHAB",
+      "extracted_at": "2026-10-10T11:55:23+00:00",
+      "sha256": "e0ee0908e3255a0b171ace2dd25d6e80a41629bf7caf160d87310a280ce0c8a2",
+      "bytes": 9381,
+      "source_updated_at": "2026-07-13T11:00:00+0200"
+    },
+    {
+      "id": "hlth_rs_prs2_DE",
+      "provider": "Eurostat / OECD / WHO joint collection",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=DE&unit=P_HTHAB",
+      "extracted_at": "2026-10-10T11:55:23+00:00",
+      "sha256": "d50a854ac0825ddcc952f2d0b624237a2e66fd93187e7e7bc9e0ce5935d289f4",
+      "bytes": 8010,
+      "source_updated_at": "2026-07-13T11:00:00+0200"
+    },
+    {
+      "id": "hlth_rs_prs2_FR",
+      "provider": "Eurostat / OECD / WHO joint collection",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=FR&unit=P_HTHAB",
+      "extracted_at": "2026-10-10T11:55:24+00:00",
+      "sha256": "4e8b3e7e72be699eea8f20b9c77b1f1b38726447427cd7a3ce026cfa5a5e25d1",
+      "bytes": 6802,
+      "source_updated_at": "2026-07-13T11:00:00+0200"
+    },
+    {
+      "id": "hlth_rs_prs2_ES",
+      "provider": "Eurostat / OECD / WHO joint collection",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=ES&unit=P_HTHAB",
+      "extracted_at": "2026-10-10T11:55:24+00:00",
+      "sha256": "a79e1e1c858cbd3c8be1d841baa007ca52d5693b0917d57cff3a40de5eb874ff",
+      "bytes": 10777,
+      "source_updated_at": "2026-07-13T11:00:00+0200"
+    },
+    {
+      "id": "hlth_rs_prs2_EU27_2020",
+      "provider": "Eurostat / OECD / WHO joint collection",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=EU27_2020&unit=P_HTHAB",
+      "extracted_at": "2026-10-10T11:55:24+00:00",
+      "sha256": "7601ffb89fb8295fb4cbbecf7240a841d1ac3bd0d2e1a1aace6f708833f0a08b",
+      "bytes": 3967,
+      "source_updated_at": "2026-07-13T11:00:00+0200"
+    },
+    {
+      "id": "hlth_silc_08_IT",
+      "provider": "Eurostat EU-SILC",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_08?lang=EN&sinceTimePeriod=2000&geo=IT&age=Y_GE16&sex=T",
+      "extracted_at": "2026-10-10T11:55:24+00:00",
+      "sha256": "04b4cf0e842afbc62a1f86e9762eb2ee00d952f39b8078783c379937c1222e6e",
+      "bytes": 16058,
+      "source_updated_at": "2026-09-17T23:00:00+0200"
+    },
+    {
+      "id": "hlth_silc_08_DE",
+      "provider": "Eurostat EU-SILC",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_08?lang=EN&sinceTimePeriod=2000&geo=DE&age=Y_GE16&sex=T",
+      "extracted_at": "2026-10-10T11:55:24+00:00",
+      "sha256": "01a89b87e363aa9ffa1c0868af8d7a114cd32bce7bd29fb7fcd457477801483e",
+      "bytes": 17318,
+      "source_updated_at": "2026-09-17T23:00:00+0200"
+    },
+    {
+      "id": "hlth_silc_08_FR",
+      "provider": "Eurostat EU-SILC",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_08?lang=EN&sinceTimePeriod=2000&geo=FR&age=Y_GE16&sex=T",
+      "extracted_at": "2026-10-10T11:55:24+00:00",
+      "sha256": "dc278032849f307cd98e9bc4519439f870a02acb3e2fff3f49b43f8bc0f138d4",
+      "bytes": 16641,
+      "source_updated_at": "2026-09-17T23:00:00+0200"
+    },
+    {
+      "id": "hlth_silc_08_ES",
+      "provider": "Eurostat EU-SILC",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_08?lang=EN&sinceTimePeriod=2000&geo=ES&age=Y_GE16&sex=T",
+      "extracted_at": "2026-10-10T11:55:25+00:00",
+      "sha256": "d902bddcdb0fe620184f30ffe80f8b2530781e484f337e8abe35b5d979f515c5",
+      "bytes": 16723,
+      "source_updated_at": "2026-09-17T23:00:00+0200"
+    },
+    {
+      "id": "hlth_silc_08_EU27_2020",
+      "provider": "Eurostat EU-SILC",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_08?lang=EN&sinceTimePeriod=2000&geo=EU27_2020&age=Y_GE16&sex=T",
+      "extracted_at": "2026-10-10T11:55:25+00:00",
+      "sha256": "c5d5793c23680d2e25654dbfc4640a2f7f548259637842a8f095d9c09c6bf8ed",
+      "bytes": 14025,
+      "source_updated_at": "2026-09-17T23:00:00+0200"
+    },
+    {
+      "id": "hlth_cd_apr_IT",
+      "provider": "Eurostat causes of death",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_apr?lang=EN&sinceTimePeriod=2000&geo=IT&sex=T&unit=RT&icd10=TOTAL",
+      "extracted_at": "2026-10-10T11:55:25+00:00",
+      "sha256": "11c965eac84244e6fe2c7ef69695bb33a958ec75644c2fee87727930d20188f2",
+      "bytes": 3980,
+      "source_updated_at": "2026-03-17T23:00:00+0100"
+    },
+    {
+      "id": "hlth_cd_apr_DE",
+      "provider": "Eurostat causes of death",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_apr?lang=EN&sinceTimePeriod=2000&geo=DE&sex=T&unit=RT&icd10=TOTAL",
+      "extracted_at": "2026-10-10T11:55:25+00:00",
+      "sha256": "415f4bee211b66dd46ee75590651c865b39f49c9b2f373c95ea385ab7fd60879",
+      "bytes": 3981,
+      "source_updated_at": "2026-03-17T23:00:00+0100"
+    },
+    {
+      "id": "hlth_cd_apr_FR",
+      "provider": "Eurostat causes of death",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_apr?lang=EN&sinceTimePeriod=2000&geo=FR&sex=T&unit=RT&icd10=TOTAL",
+      "extracted_at": "2026-10-10T11:55:25+00:00",
+      "sha256": "55e8602f04c49300b4c0da2c02bc2ec1dc6621bac7da8a35697729aeffc9e241",
+      "bytes": 3986,
+      "source_updated_at": "2026-03-17T23:00:00+0100"
+    },
+    {
+      "id": "hlth_cd_apr_ES",
+      "provider": "Eurostat causes of death",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_apr?lang=EN&sinceTimePeriod=2000&geo=ES&sex=T&unit=RT&icd10=TOTAL",
+      "extracted_at": "2026-10-10T11:55:26+00:00",
+      "sha256": "629b521ad5fbb03829e5741eeb68d537440dab2269b057bd91a65485302d809b",
+      "bytes": 3984,
+      "source_updated_at": "2026-03-17T23:00:00+0100"
+    },
+    {
+      "id": "hlth_cd_apr_EU27_2020",
+      "provider": "Eurostat causes of death",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_apr?lang=EN&sinceTimePeriod=2000&geo=EU27_2020&sex=T&unit=RT&icd10=TOTAL",
+      "extracted_at": "2026-10-10T11:55:26+00:00",
+      "sha256": "f31a5fee6a93e230495053c47d4d3b4e0f25c63d4104d9bba4b610e39cb4ad8c",
+      "bytes": 4030,
+      "source_updated_at": "2026-03-17T23:00:00+0100"
+    },
+    {
+      "id": "dm77_2025",
+      "provider": "AGENAS",
+      "url": "https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf",
+      "extracted_at": "2026-10-10T11:55:28+00:00",
+      "period": "2025-12-31",
+      "bytes": 1119263,
+      "sha256": "81b0cd0a7fc7841088b140294b12a2b935f0f5e3a3e9b08ed2be7ad89245d155"
+    },
+    {
+      "id": "fse_IU1.3",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/usage/IU1.3",
+      "extracted_at": "2026-10-10T11:55:30+00:00",
+      "sha256": "352e4ea7bd2c8f8b96a05423ee9fe3c9259769bfb6af3f5866cc056cf4bcdfe1",
+      "bytes": 3083,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_IU1.1",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/usage/IU1.1",
+      "extracted_at": "2026-10-10T11:55:30+00:00",
+      "sha256": "db17f68425fa2f09558e08ff1735388c02d969f95d0e1327db65c3b6087b17b9",
+      "bytes": 3033,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_2",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/usage/2",
+      "extracted_at": "2026-10-10T11:55:30+00:00",
+      "sha256": "745de6dc9d8dec8a42efbc657c325e50c7c89858440c597145374441f503614c",
+      "bytes": 3050,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_IU3.3",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/usage/IU3.3",
+      "extracted_at": "2026-10-10T11:55:30+00:00",
+      "sha256": "fb9e1c3c40e7b5ba3bd5d0ed8c03c285393bd629ca026fca84c68a9c5568b550",
+      "bytes": 2754,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_130_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=130",
+      "extracted_at": "2026-10-10T11:55:31+00:00",
+      "sha256": "bef0887999532251ec1f5b973cbc00ce951e6ccf72d6197246f4c57777e901e0",
+      "bytes": 5758,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_170_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=170",
+      "extracted_at": "2026-10-10T11:55:32+00:00",
+      "sha256": "2383ccf3b5570559533fc605d87ce2131e5aff6d7155cdf4b0423566fc3b61bb",
+      "bytes": 5712,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_180_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=180",
+      "extracted_at": "2026-10-10T11:55:32+00:00",
+      "sha256": "e51aa32a1077db92bebc0afc1bbb112eacaeba24644f9e9994afac628d1b7f61",
+      "bytes": 5669,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_150_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=150",
+      "extracted_at": "2026-10-10T11:55:32+00:00",
+      "sha256": "36d5a277af5d28cdd513f331efa03946edfd383cf86fbd3830a15768d62a736f",
+      "bytes": 5706,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_080_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=080",
+      "extracted_at": "2026-10-10T11:55:33+00:00",
+      "sha256": "75377aad51dba00cb5e2eea08c98b62cfff799e9d6a4f31b30f694f7d48bba53",
+      "bytes": 6190,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_060_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=060",
+      "extracted_at": "2026-10-10T11:55:33+00:00",
+      "sha256": "f92271ffc54e30b4ff8a03cd7737a90d3a08310b593aa71e045a4ac8a2bd9301",
+      "bytes": 5821,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_120_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=120",
+      "extracted_at": "2026-10-10T11:55:33+00:00",
+      "sha256": "b719595b6334e9b8291e7dabe9aa84c253c20947d1d651e302c8e55200f97db4",
+      "bytes": 5863,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_070_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=070",
+      "extracted_at": "2026-10-10T11:55:33+00:00",
+      "sha256": "0d812699582f4ede92ce78df46e64f777d716e8dd20f4fe36300e9b815085b8d",
+      "bytes": 5661,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_030_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=030",
+      "extracted_at": "2026-10-10T11:55:33+00:00",
+      "sha256": "cf980258c2ce5183fb89e64c99895ca92838dbee937ef9bd8bf5447bdf0123b2",
+      "bytes": 5722,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_110_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=110",
+      "extracted_at": "2026-10-10T11:55:33+00:00",
+      "sha256": "597cab5215a182aa13fa5bd3e822322fe8ca2d3b2bb5d48fc96d6de91061ed4e",
+      "bytes": 5942,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_140_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=140",
+      "extracted_at": "2026-10-10T11:55:33+00:00",
+      "sha256": "54aafb190342c199daa6363479ef3e6e3a1be47fe15b084564d619e263f94c1e",
+      "bytes": 5942,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_041_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=041",
+      "extracted_at": "2026-10-10T11:55:34+00:00",
+      "sha256": "baa2cd992e616656850f851d2c297c1d21f3a7d3373b58ccce84242e4451e574",
+      "bytes": 5631,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_042_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=042",
+      "extracted_at": "2026-10-10T11:55:34+00:00",
+      "sha256": "a006a4990361ceee30885a14f3528599aa7acb91a1f3038a59e9c46d3b136458",
+      "bytes": 5802,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_010_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=010",
+      "extracted_at": "2026-10-10T11:55:34+00:00",
+      "sha256": "d43a1d12c408f16455fcaca21da2a2445f4f2348674aa9571926b343ff08396d",
+      "bytes": 5902,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_160_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=160",
+      "extracted_at": "2026-10-10T11:55:34+00:00",
+      "sha256": "7bf679dd74f84da0806c0051b5a70cf7c05b69af18fc76d15df39c93d0a5ef45",
+      "bytes": 5465,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_200_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=200",
+      "extracted_at": "2026-10-10T11:55:34+00:00",
+      "sha256": "c9cd9442cc5c2cc5b8285a6586148070ab906c5d2e11189036340f8edbbb287d",
+      "bytes": 5974,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_190_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=190",
+      "extracted_at": "2026-10-10T11:55:34+00:00",
+      "sha256": "fd308c17a65777fe45b554a98a4ec7485cb453357bd60078bb2727296d7fbed7",
+      "bytes": 5857,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_090_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=090",
+      "extracted_at": "2026-10-10T11:55:35+00:00",
+      "sha256": "7c99fbee84520fe0336e59b2ac9f7cf3e06448a29849ba4de6cb8cd2d569a1c4",
+      "bytes": 5864,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_100_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=100",
+      "extracted_at": "2026-10-10T11:55:35+00:00",
+      "sha256": "fbb5ac91a6dfcbde4f3783698c950d61d96108af3ad69140cffe3243252dd1d1",
+      "bytes": 5547,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_020_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=020",
+      "extracted_at": "2026-10-10T11:55:35+00:00",
+      "sha256": "705eaf76665e96bba28abe55373c96f9a6fae58da112c9e33fecbaff83adb128",
+      "bytes": 5614,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_050_2025-06",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-06&typeId=0&documentId=0&regionId=050",
+      "extracted_at": "2026-10-10T11:55:35+00:00",
+      "sha256": "2634b790a2169302e24d417835094b25e682548c0ce94b10bdb64723f6c815ca",
+      "bytes": 5764,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_130_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=130",
+      "extracted_at": "2026-10-10T11:55:35+00:00",
+      "sha256": "afd79f8ea235cac1d028e27ceda1b8cd1e2298a5ebc9fc958ce2e7ce285f3450",
+      "bytes": 5761,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_170_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=170",
+      "extracted_at": "2026-10-10T11:55:35+00:00",
+      "sha256": "710c6c6509028d5b941f5a5bda6eee021f71ec0df3a7280eb24351190614129d",
+      "bytes": 5613,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_180_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=180",
+      "extracted_at": "2026-10-10T11:55:35+00:00",
+      "sha256": "ffc9429fb001079deaf0e13a0e3868c8065dd26c8bb2c9bac9f30adb35c34735",
+      "bytes": 5672,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_150_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=150",
+      "extracted_at": "2026-10-10T11:55:36+00:00",
+      "sha256": "12ee3cbf60158e5ce83e919b1f4a1ee157ebfc13692d2b1428cb152c36abdc52",
+      "bytes": 5709,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_080_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=080",
+      "extracted_at": "2026-10-10T11:55:36+00:00",
+      "sha256": "6cb27fc2f41b76ec349e09b655c771dff01490c81313935f0842f0c514e602cd",
+      "bytes": 6193,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_060_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=060",
+      "extracted_at": "2026-10-10T11:55:36+00:00",
+      "sha256": "e3d119b57cb0f5b9a2959da6c5a4fdf305fbda2b37d5729dd69d7cdc40612957",
+      "bytes": 5824,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_120_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=120",
+      "extracted_at": "2026-10-10T11:55:36+00:00",
+      "sha256": "ab4797e90bf1b4e4885f297010ced9707d1574f68e0c9b1944985884cbacf088",
+      "bytes": 5866,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_070_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=070",
+      "extracted_at": "2026-10-10T11:55:36+00:00",
+      "sha256": "f497800dc2daf543241b7675457bc11a46380619f5c203c7ca04afbb21a2ab0d",
+      "bytes": 5664,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_030_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=030",
+      "extracted_at": "2026-10-10T11:55:36+00:00",
+      "sha256": "338ce74aed51b3447b212b268729228ab9533025e3710fbcfb00c4c5e3c45344",
+      "bytes": 5604,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_110_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=110",
+      "extracted_at": "2026-10-10T11:55:36+00:00",
+      "sha256": "8a668358910d49ce0b9de4adc3cd8fcc66ae164ee3bfe7c436f4eefc39f7bbe4",
+      "bytes": 5945,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_140_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=140",
+      "extracted_at": "2026-10-10T11:55:37+00:00",
+      "sha256": "2d8771053d060d359786372ed24f4301e8a97b3c708463ef9228fb3952d2162a",
+      "bytes": 5945,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_041_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=041",
+      "extracted_at": "2026-10-10T11:55:37+00:00",
+      "sha256": "7a6d2fa3cee22c9685c76b6c0bc8af805003c2e916a3a79f3c4ca44d10fe4427",
+      "bytes": 5634,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_042_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=042",
+      "extracted_at": "2026-10-10T11:55:37+00:00",
+      "sha256": "9876855d9d7bb560dbc2884d884e71a3dffa74be256faa8c8c2d5b1c7e5acb32",
+      "bytes": 5817,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_010_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=010",
+      "extracted_at": "2026-10-10T11:55:37+00:00",
+      "sha256": "804024887cb653d03e3d641331e75be9a5a6cdac2f434a002f33e5dae1d4934f",
+      "bytes": 5905,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_160_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=160",
+      "extracted_at": "2026-10-10T11:55:37+00:00",
+      "sha256": "d9b730995c7a1b93a52c6d38317ab6cbd4e35557bacc35a9d7eefa79f3815b6d",
+      "bytes": 5468,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_200_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=200",
+      "extracted_at": "2026-10-10T11:55:37+00:00",
+      "sha256": "a10dc11fca8f9f9c392307040d475659cac20b10315f135b61d041749c2461dc",
+      "bytes": 5977,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_190_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=190",
+      "extracted_at": "2026-10-10T11:55:38+00:00",
+      "sha256": "2a68ae2f579139eb26c70da68e7de70f6924ea851c7fce8f81e191bed756b408",
+      "bytes": 5860,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_090_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=090",
+      "extracted_at": "2026-10-10T11:55:38+00:00",
+      "sha256": "8b5f9932fa8775f082f7f5aacc82698669fcf58177b90ec2cb3abe1ca92441f5",
+      "bytes": 5961,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_100_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=100",
+      "extracted_at": "2026-10-10T11:55:38+00:00",
+      "sha256": "a62bbe1d61a0ec40aa5d49a39f950e15169e36bc931d370af3e8b2a74fa0ba89",
+      "bytes": 5651,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_020_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=020",
+      "extracted_at": "2026-10-10T11:55:38+00:00",
+      "sha256": "1442761217dc88847223a52ef639d0415a959ba92c0f3a2012424a45f17abe50",
+      "bytes": 5845,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_050_2025-09",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-09&typeId=0&documentId=0&regionId=050",
+      "extracted_at": "2026-10-10T11:55:38+00:00",
+      "sha256": "f9edf2a8b84fc507c46ee89357b833d6f6c8c636a97508afe8a90b39a77ac0b2",
+      "bytes": 5767,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_130_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=130",
+      "extracted_at": "2026-10-10T11:55:38+00:00",
+      "sha256": "808630ff7d925b555d189bc0a4c0c865a3f7dea95c0f47a8aec80b6b10af0679",
+      "bytes": 5760,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_170_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=170",
+      "extracted_at": "2026-10-10T11:55:38+00:00",
+      "sha256": "d7830b64a3d7785f7b8acea42708a12dbfd9c92028c9978a943216f45ccf1312",
+      "bytes": 5814,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_180_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=180",
+      "extracted_at": "2026-10-10T11:55:39+00:00",
+      "sha256": "b490c7a20bdce655bf63bc1c29d574f789e63856f0ffb39948d5ff1c7e27a6e3",
+      "bytes": 5671,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_150_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=150",
+      "extracted_at": "2026-10-10T11:55:39+00:00",
+      "sha256": "0f7856421db53d23a3c654f9f779b2bb3d87c6fe03639d6f9cf23ea0a575dc15",
+      "bytes": 5708,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_080_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=080",
+      "extracted_at": "2026-10-10T11:55:39+00:00",
+      "sha256": "a48ffcb8a15f357a0e22ee9bd91533aa7b07b2fae63f5774856a3666c5f87cf3",
+      "bytes": 6192,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_060_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=060",
+      "extracted_at": "2026-10-10T11:55:39+00:00",
+      "sha256": "75050fdd7cba7f4d4dc5304f8c5df9a39de2052a0bcbef8a370d41da9a723ed1",
+      "bytes": 5823,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_120_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=120",
+      "extracted_at": "2026-10-10T11:55:39+00:00",
+      "sha256": "0ca6073a4727ea49fc533b3341182bb25c312893037c9c7641fc8fb5d856d1fa",
+      "bytes": 5963,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_070_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=070",
+      "extracted_at": "2026-10-10T11:55:39+00:00",
+      "sha256": "c6328499decab13bb8f0422908113ba86494c28453a6b3ed26ac6535113dcdde",
+      "bytes": 5663,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_030_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=030",
+      "extracted_at": "2026-10-10T11:55:40+00:00",
+      "sha256": "bddd4b656c3f9896b3490e23db10d7bc03638aa39784d8f7d256e2d07c684d62",
+      "bytes": 6027,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_110_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=110",
+      "extracted_at": "2026-10-10T11:55:40+00:00",
+      "sha256": "dd954349f3b28eb11af3327ce49f9c551984211856dccbcbf067c8f01cc4519a",
+      "bytes": 5944,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_140_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=140",
+      "extracted_at": "2026-10-10T11:55:40+00:00",
+      "sha256": "236b142e1e1f21fa1034a704545aa1cb26a85b764625591d51af7f634d72627a",
+      "bytes": 5944,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_041_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=041",
+      "extracted_at": "2026-10-10T11:55:40+00:00",
+      "sha256": "953178bd5859573e49a46444ea9e74e72491dc39b807ae8a1f07f05104827f5e",
+      "bytes": 5531,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_042_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=042",
+      "extracted_at": "2026-10-10T11:55:40+00:00",
+      "sha256": "54832096a41933c5a84ffda0b64ca78471e6659ab87518b77d2c2b1dc2fad4d8",
+      "bytes": 5816,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_010_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=010",
+      "extracted_at": "2026-10-10T11:55:40+00:00",
+      "sha256": "4cc1efe615bef186a79a0a6559d2b7309b74901f3f7c7d86c4a170721a6c0460",
+      "bytes": 5904,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_160_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=160",
+      "extracted_at": "2026-10-10T11:55:40+00:00",
+      "sha256": "8c90f114424f272b89067aafeac60125ff590ce6b52a674d46d207e1109efd51",
+      "bytes": 5566,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_200_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=200",
+      "extracted_at": "2026-10-10T11:55:41+00:00",
+      "sha256": "7815b8a25e5c3313aa64e47c18d1282851bebcb04777f4210f92f0436b2e3736",
+      "bytes": 6059,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_190_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=190",
+      "extracted_at": "2026-10-10T11:55:41+00:00",
+      "sha256": "439b8f01251935d5d7452f519772a901729aec5fbbfa44cf1d392c8b31e1f632",
+      "bytes": 5859,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_090_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=090",
+      "extracted_at": "2026-10-10T11:55:41+00:00",
+      "sha256": "6ca81e199c8813691d7d862628ac90fbf3f5df0aef2e9f276b6ea2a8621aa728",
+      "bytes": 5960,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_100_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=100",
+      "extracted_at": "2026-10-10T11:55:41+00:00",
+      "sha256": "bec7e1cbf60519a924210303457c14ab2792679feec34c41461deb13fc2c7416",
+      "bytes": 5650,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_020_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=020",
+      "extracted_at": "2026-10-10T11:55:41+00:00",
+      "sha256": "5017db77a9969a41627e49f1617b530ac3443759dd6032a85016655e751c3fbe",
+      "bytes": 5844,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_050_2025-12",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2025-12&typeId=0&documentId=0&regionId=050",
+      "extracted_at": "2026-10-10T11:55:41+00:00",
+      "sha256": "40560612360f9e89a55a0f346da4c67793411767b8e97225da2214019d4c15a2",
+      "bytes": 5859,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_130_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=130",
+      "extracted_at": "2026-10-10T11:55:41+00:00",
+      "sha256": "05454647925a414db55eb45c7f70e680bc18993a9728f9e7f18e9b1edfd27c12",
+      "bytes": 5912,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_170_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=170",
+      "extracted_at": "2026-10-10T11:55:41+00:00",
+      "sha256": "ec39392b7bca6874455f579a1dc1519d8e332be75793ce1f4cc01d6927929136",
+      "bytes": 5966,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_180_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=180",
+      "extracted_at": "2026-10-10T11:55:42+00:00",
+      "sha256": "adece9e12584efb5f677f3bf78390f3ed67a5d808100b5c72e063794f6739a05",
+      "bytes": 5823,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_150_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=150",
+      "extracted_at": "2026-10-10T11:55:42+00:00",
+      "sha256": "f406362d5f8d87dd1622fbbdae5d11add15624e308485d6d0dd5602eedd741ce",
+      "bytes": 5860,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_080_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=080",
+      "extracted_at": "2026-10-10T11:55:42+00:00",
+      "sha256": "a5a47a945c65fce194f80703f9c2e5675b4df66b9affab2f9b7d2d82423b7cf8",
+      "bytes": 6344,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_060_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=060",
+      "extracted_at": "2026-10-10T11:55:42+00:00",
+      "sha256": "cbc7b92dcb6d045d611dadea33a369eb8be1846a91873d8963277d7fdfa719b7",
+      "bytes": 5975,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_120_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=120",
+      "extracted_at": "2026-10-10T11:55:42+00:00",
+      "sha256": "24183767b92019e5b0ad6453d3fdac9d3e6293d7a6f08f85b52b316644335e42",
+      "bytes": 6115,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_070_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=070",
+      "extracted_at": "2026-10-10T11:55:42+00:00",
+      "sha256": "c17ec72d642d8cc56a71778b60bdcc5280876d48e0cc3e2154afcbc555c90bab",
+      "bytes": 5815,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_030_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=030",
+      "extracted_at": "2026-10-10T11:55:43+00:00",
+      "sha256": "ef7d0379e5d11bd58f108485dcc90d5f0c55b760978d18f25dc366c88adebc5c",
+      "bytes": 6459,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_110_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=110",
+      "extracted_at": "2026-10-10T11:55:43+00:00",
+      "sha256": "bbe1a951e22ac68a212aa2eff26c82924525f59aaf969951303af8dbfb676fe4",
+      "bytes": 6096,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_140_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=140",
+      "extracted_at": "2026-10-10T11:55:43+00:00",
+      "sha256": "77f8c7ab3cd81d8ef866dfe90d433589d9aa0c9116cba21dfbcf5c1a6eb5890d",
+      "bytes": 6096,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_041_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=041",
+      "extracted_at": "2026-10-10T11:55:43+00:00",
+      "sha256": "864ecf0ffe0e407b7f36971168538e812952cd36bac4cfee6ad4c81d1e3a86c6",
+      "bytes": 5788,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_042_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=042",
+      "extracted_at": "2026-10-10T11:55:43+00:00",
+      "sha256": "03545a2a67503c3d5b6bad54065b56cd7d48901ec6f1542977971c8ea5d0118c",
+      "bytes": 5968,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_010_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=010",
+      "extracted_at": "2026-10-10T11:55:43+00:00",
+      "sha256": "ab0eccfa2bde1cffa62d33a89ff902144e8979a856473149fd0cc4a401c0319b",
+      "bytes": 6056,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_160_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=160",
+      "extracted_at": "2026-10-10T11:55:43+00:00",
+      "sha256": "2c5ccbf922c39cb3034b361c5b1005a765a52ae8db1c03f27313b4b8bd7582ff",
+      "bytes": 5718,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_200_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=200",
+      "extracted_at": "2026-10-10T11:55:44+00:00",
+      "sha256": "640be44907ae4cfdf743a1acd9ad12990a3c21e086929f307f308fd259ac31dc",
+      "bytes": 6211,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_190_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=190",
+      "extracted_at": "2026-10-10T11:55:44+00:00",
+      "sha256": "807c982fb2d03d027d87687a4933a173201ebbfe9b8fcd430711552c5afca44e",
+      "bytes": 6011,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_090_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=090",
+      "extracted_at": "2026-10-10T11:55:44+00:00",
+      "sha256": "b1143a48f120a596763837db55742f780be4c50aad68546cab102e6f95f704f2",
+      "bytes": 6112,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_100_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=100",
+      "extracted_at": "2026-10-10T11:55:44+00:00",
+      "sha256": "3d707e946423a2c6b0d1a9f4c56d7b38c5a13d0fe05edea8df3118e05fa30c1d",
+      "bytes": 5802,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_020_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=020",
+      "extracted_at": "2026-10-10T11:55:44+00:00",
+      "sha256": "7f6285626f1c8bc8f10f66f51d14c51373f1ceffecf6e899ba252edbcecc68ae",
+      "bytes": 5996,
+      "source_updated_at": null
+    },
+    {
+      "id": "fse_documents_050_2026-03",
+      "provider": "Ministero della Salute / DTD - FSE",
+      "url": "https://monitopen.fse.salute.gov.it/api-rest/v1/kpi/documents?periodId=2026-03&typeId=0&documentId=0&regionId=050",
+      "extracted_at": "2026-10-10T11:55:44+00:00",
+      "sha256": "46a2a07540fad0e76b5246e49b11596678c29731df7a5d70b8f95673a9d7e3ea",
+      "bytes": 6107,
+      "source_updated_at": null
+    },
+    {
+      "id": "ons_2025",
+      "provider": "Osservatorio Nazionale Screening",
+      "url": "https://www.osservatorionazionalescreening.it/content/la-diffusione-degli-screening-oncologici-italia-nel-2025",
+      "extracted_at": "2026-10-10T11:55:47+00:00",
+      "period": "2025",
+      "sha256": "aae6270e60650d4943b080dc06fa3961bc6e91d7e9ca9c1cedc5b89caac683b3"
+    },
+    {
+      "id": "nsg_core_2024",
+      "provider": "Ministero della Salute",
+      "url": "https://www.salute.gov.it/new/sites/default/files/sintesi_CORE_NSG_2024.pdf",
+      "extracted_at": "2026-10-10T11:56:09+00:00",
+      "period": "2024",
+      "sha256": "1cdf0b7041e532c115ae1eea8285f143f0b189ccb69aa915b6e52e168e8209f1",
+      "table_sha256": "17f0e578d903a7b2d14cdc685a0693e31e6d8bf2429201973cf7100af9ba5660",
+      "bytes": 473918
+    },
+    {
+      "id": "hlth_rs_prsrg",
+      "provider": "Eurostat regional healthcare resources",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prsrg?geo=ITC1&geo=ITC2&geo=ITC3&geo=ITC4&geo=ITH1&geo=ITH2&geo=ITH3&geo=ITH4&geo=ITH5&geo=ITI1&geo=ITI2&geo=ITI3&geo=ITI4&geo=ITF1&geo=ITF2&geo=ITF3&geo=ITF4&geo=ITF5&geo=ITF6&geo=ITG1&geo=ITG2&geo=IT&unit=P_HTHAB&sinceTimePeriod=2000",
+      "extracted_at": "2026-10-10T12:13:21+00:00",
+      "sha256": "40a8054acb5cc5d5a86d4de90e858f00069505356072e98a878ef900e0cbcfb5",
+      "bytes": 28350,
+      "source_updated_at": "2024-01-10T11:00:00+0100"
+    },
+    {
+      "id": "hlth_rs_physreg",
+      "provider": "Eurostat regional physicians",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_physreg?geo=ITC1&geo=ITC2&geo=ITC3&geo=ITC4&geo=ITH1&geo=ITH2&geo=ITH3&geo=ITH4&geo=ITH5&geo=ITI1&geo=ITI2&geo=ITI3&geo=ITI4&geo=ITF1&geo=ITF2&geo=ITF3&geo=ITF4&geo=ITF5&geo=ITF6&geo=ITG1&geo=ITG2&geo=IT&unit=P_HTHAB&sinceTimePeriod=2000",
+      "extracted_at": "2026-10-10T12:13:22+00:00",
+      "sha256": "4e5da62770a0cb0560a24afff5566722ab3aa925546ed63cd91777455ae28cc9",
+      "bytes": 11317,
+      "source_updated_at": "2026-07-13T11:00:00+0200"
+    },
+    {
+      "id": "hlth_rs_spec_IT",
+      "provider": "Eurostat healthcare resources",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_spec?geo=IT&unit=P_HTHAB&sinceTimePeriod=2000",
+      "extracted_at": "2026-10-10T12:13:22+00:00",
+      "sha256": "ff57a42bcb1a429c3de2f0cf0d70d2d240c96c3fcbca3c50441a739bb8ea50fa",
+      "bytes": 9954,
+      "source_updated_at": "2024-01-03T23:00:00+0100"
+    },
+    {
+      "id": "hlth_rs_physcat_IT",
+      "provider": "Eurostat physicians by category",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_physcat?geo=IT&unit=P_HTHAB&sinceTimePeriod=2000",
+      "extracted_at": "2026-10-10T12:13:23+00:00",
+      "sha256": "3d46d2f80b02b2ddbdfab08a62b2d3abecb942f46b37f5af97d24916578e05e4",
+      "bytes": 9012,
+      "source_updated_at": "2026-07-13T11:00:00+0200"
+    },
+    {
+      "id": "hlth_rs_spec_DE",
+      "provider": "Eurostat healthcare resources",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_spec?geo=DE&unit=P_HTHAB&sinceTimePeriod=2000",
+      "extracted_at": "2026-10-10T12:13:23+00:00",
+      "sha256": "dda0f429796e503fd9216aeae354e31a282f9b03ddc022f856d3a7d10b6937bf",
+      "bytes": 11800,
+      "source_updated_at": "2024-01-03T23:00:00+0100"
+    },
+    {
+      "id": "hlth_rs_physcat_DE",
+      "provider": "Eurostat physicians by category",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_physcat?geo=DE&unit=P_HTHAB&sinceTimePeriod=2000",
+      "extracted_at": "2026-10-10T12:13:23+00:00",
+      "sha256": "13e47fff8057522f5c310a6170afeaf495e0a1c722493d8d611b6369b88c5ce2",
+      "bytes": 7093,
+      "source_updated_at": "2026-07-13T11:00:00+0200"
+    },
+    {
+      "id": "hlth_rs_spec_FR",
+      "provider": "Eurostat healthcare resources",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_spec?geo=FR&unit=P_HTHAB&sinceTimePeriod=2000",
+      "extracted_at": "2026-10-10T12:13:23+00:00",
+      "sha256": "f6418b2cf5afff697411ceead5a23923b8374178a8e03d749e129aff3af8d722",
+      "bytes": 10763,
+      "source_updated_at": "2024-01-03T23:00:00+0100"
+    },
+    {
+      "id": "hlth_rs_physcat_FR",
+      "provider": "Eurostat physicians by category",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_physcat?geo=FR&unit=P_HTHAB&sinceTimePeriod=2000",
+      "extracted_at": "2026-10-10T12:13:24+00:00",
+      "sha256": "dbdc4650ea685ada6e4dd664655d0c7c2328fd4bb5dde6bdb2cea4a59bbb93a3",
+      "bytes": 6843,
+      "source_updated_at": "2026-07-13T11:00:00+0200"
+    },
+    {
+      "id": "hlth_rs_spec_ES",
+      "provider": "Eurostat healthcare resources",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_spec?geo=ES&unit=P_HTHAB&sinceTimePeriod=2000",
+      "extracted_at": "2026-10-10T12:13:24+00:00",
+      "sha256": "3118f8db8a881a64e04882c9585583e72748a631f9e9b082c769f276c388807b",
+      "bytes": 11099,
+      "source_updated_at": "2024-01-03T23:00:00+0100"
+    },
+    {
+      "id": "hlth_rs_physcat_ES",
+      "provider": "Eurostat physicians by category",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_physcat?geo=ES&unit=P_HTHAB&sinceTimePeriod=2000",
+      "extracted_at": "2026-10-10T12:13:24+00:00",
+      "sha256": "c9d4cb7d1389e5d40d8d66e4ffd61cdb71986cea45a43dc8e9dd8605884678f4",
+      "bytes": 8777,
+      "source_updated_at": "2026-07-13T11:00:00+0200"
+    },
+    {
+      "id": "pne_concentration",
+      "provider": "AGENAS PNE 2025",
+      "url": "https://pne.agenas.it/assets/documentation/report/agenas_pne_report_2025.pdf",
+      "extracted_at": "2026-10-10T11:56:17+00:00",
+      "period": "2024"
+    }
+  ],
+  "charts": [
+    "International expenditure and 2000-base demographic index",
+    "Healthcare financing by function",
+    "Practising, active and licensed healthcare personnel",
+    "Regional doctors and historical nurses/midwives",
+    "Current medical categories and historical detailed specialties",
+    "Surgical high-volume shares by procedure",
+    "Unmet medical needs by reason and income",
+    "Treatable/preventable age-standardised mortality",
+    "Regional cancer screening participation and examination coverage",
+    "LEA scores by macroarea",
+    "Community centres/hospitals and active beds",
+    "FSE consent, use, professional access and available document types"
+  ],
+  "maps": "The existing regional map includes the new regional indicators. Trento/Bolzano count, rate and LEA aggregation is explicit.",
+  "existing_dataset_periods": [
+    {
+      "table": "regional_summary",
+      "rows": 21,
+      "years": []
+    },
+    {
+      "table": "activity_by_discipline",
+      "rows": 65,
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "table": "activity_by_region_discipline",
+      "rows": 911,
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "table": "activity_by_province_discipline",
+      "rows": 3229,
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "table": "activity_by_asl",
+      "rows": 106,
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "table": "activity_by_asl_discipline",
+      "rows": 3163,
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "table": "beds_by_discipline",
+      "rows": 934,
+      "years": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ]
+    },
+    {
+      "table": "beds_by_region_year",
+      "rows": 294,
+      "years": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ]
+    },
+    {
+      "table": "beds_by_region_discipline",
+      "rows": 13899,
+      "years": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ]
+    },
+    {
+      "table": "discharge_type_by_region",
+      "rows": 21,
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "table": "discharge_type_by_province",
+      "rows": 102,
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "table": "discharge_type_by_structure",
+      "rows": 475,
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "table": "discharge_type_national",
+      "rows": 1,
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "table": "cost_by_region_category",
+      "rows": 126,
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "table": "cost_national",
+      "rows": 6,
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "table": "pharma_series",
+      "rows": 570,
+      "years": [
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ]
+    },
+    {
+      "table": "hospital_activity_top",
+      "rows": 504,
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "table": "hospital_activity_by_discipline",
+      "rows": 6989,
+      "years": [
+        "2022"
+      ]
+    },
+    {
+      "table": "population_denominators",
+      "rows": 21,
+      "years": []
+    },
+    {
+      "table": "population_denominators_province",
+      "rows": 107,
+      "years": [
+        "2026"
+      ]
+    },
+    {
+      "table": "gdp_regional",
+      "rows": 22,
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "table": "mobility_balance",
+      "rows": 252,
+      "years": [
+        "2014",
+        "2014-2024",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ]
+    },
+    {
+      "table": "mobility_sankey",
+      "rows": 24,
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "table": "ps_wait_times_by_structure_triage",
+      "rows": 2399,
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "table": "ps_wait_times_by_region_triage",
+      "rows": 88,
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "table": "ps_structures",
+      "rows": 601,
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "table": "ps_triage_codes",
+      "rows": 6,
+      "years": []
+    },
+    {
+      "table": "waiting_lists_pnla_summary",
+      "rows": 14957,
+      "years": [
+        "2025",
+        "2026"
+      ]
+    },
+    {
+      "table": "waiting_lists_pnla_monthly",
+      "rows": 30994,
+      "years": [
+        "2026"
+      ]
+    },
+    {
+      "table": "health_status_by_territory_year",
+      "rows": 83088,
+      "years": [
+        "1980",
+        "1981",
+        "1982",
+        "1983",
+        "1984",
+        "1985",
+        "1986",
+        "1987",
+        "1988",
+        "1989",
+        "1990",
+        "1991",
+        "1992",
+        "1993",
+        "1994",
+        "1995",
+        "1996",
+        "1997",
+        "1998",
+        "1999",
+        "2000",
+        "2001",
+        "2002",
+        "2003",
+        "2004",
+        "2005",
+        "2006",
+        "2007",
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ]
+    },
+    {
+      "table": "health_indicators",
+      "rows": 147,
+      "years": []
+    },
+    {
+      "table": "recent_cancer_estimates",
+      "rows": 10,
+      "years": []
+    },
+    {
+      "table": "recent_cancer_totals",
+      "rows": 1,
+      "years": [
+        "2025"
+      ]
+    },
+    {
+      "table": "mortality_detail_by_territory_year",
+      "rows": 18350,
+      "years": [
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ]
+    },
+    {
+      "table": "mortality_detail_causes",
+      "rows": 67,
+      "years": []
+    },
+    {
+      "table": "definitions",
+      "rows": 27,
+      "years": []
+    },
+    {
+      "table": "sources",
+      "rows": 23,
+      "years": []
+    },
+    {
+      "table": "pne_hospital_outcomes",
+      "rows": 14234,
+      "years": [
+        "2024"
+      ]
+    },
+    {
+      "table": "pne_outcome_indicators",
+      "rows": 28,
+      "years": []
+    },
+    {
+      "table": "pne_volume_indicators",
+      "rows": 98,
+      "years": []
+    },
+    {
+      "table": "population_denominators_history",
+      "rows": 264,
+      "years": [
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ]
+    },
+    {
+      "table": "gdp_regional_history",
+      "rows": 330,
+      "years": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ]
+    },
+    {
+      "table": "population_denominators_province_history",
+      "rows": 107,
+      "years": [
+        "2022"
+      ]
+    }
+  ],
+  "waiting_last_refresh": "2026-09-21T15:36:44.727",
+  "data_sizes": {
+    "main_before_bytes": 94635643,
+    "main_after_bytes": 99391362,
+    "extra_bytes": 4712782,
+    "new_observations_in_main": false
+  },
+  "validation": {
+    "unit_tests_passed": 13,
+    "payload_checks": 1429,
+    "failed_payload_checks": 0,
+    "browser": [
+      {
+        "language": "it",
+        "theme": "dark",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "cards": 12,
+        "errors": [],
+        "passed": true
+      },
+      {
+        "language": "en",
+        "theme": "light",
+        "viewport": [
+          390,
+          844
+        ],
+        "cards": 12,
+        "errors": [],
+        "passed": true
+      }
+    ],
+    "agenas_full_pipeline": "completed; updated individual modules re-executed",
+    "public_preparation": "completed",
+    "publication": {
+      "verified_at": "2026-10-10T12:37:49+00:00",
+      "objects": [
+        {
+          "key": "sanita-italia/dashboard.json",
+          "bytes": 99391362,
+          "sha256": "28e8a282ed77d31b0e8a9a69ce439f2ba543dfb070d17bc340cd955c8d73f830",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/health-system.json",
+          "bytes": 4712782,
+          "sha256": "b29567734c473d4e092c020c926170b545b1ea5d463921d5d58c027f08406c9c",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/100.json",
+          "bytes": 962226,
+          "sha256": "12fdfa8f169bb5da8d17621dbe85a2f5fd885b51a90778b5155700e70e1844d2",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/101.json",
+          "bytes": 379282,
+          "sha256": "005d10e13acbf5fb6733a447889c0ffcefb94b3f635b55d3603a15632248f817",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/102.json",
+          "bytes": 759204,
+          "sha256": "e9d6892dee8d6f7fe645652e72146ffec0c538582f256b61c336adaee4501ada",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/103.json",
+          "bytes": 486032,
+          "sha256": "a32a974cef3c13ad7618efd565d1b354a687a2aeeb15777b5dcbfbd7c5af69f2",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/104.json",
+          "bytes": 912263,
+          "sha256": "24c6ac747fa6f7647c77e4a035267c8520178ddf8cd59604e45d450da12a01d6",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/105.json",
+          "bytes": 356702,
+          "sha256": "08d0de2a2bd9e4a6c4b2964ccbc35b7e1d2acaea46ae9f9e6b3b4c016758a54f",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/106.json",
+          "bytes": 675494,
+          "sha256": "0b8ade1aa8fd941a314c32d0273bd295298dad7da20f3f091ccc38d663df34fb",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/107.json",
+          "bytes": 868053,
+          "sha256": "10e729214d25dd9c0c7e078b4abeafc66bb735e4e0905984e3380f772b06e0d9",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/108.json",
+          "bytes": 676474,
+          "sha256": "91371ecc3f52ac6db925f6f15bf6cb1f739b37670ccada8fa33fac211984f95c",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/109.json",
+          "bytes": 656078,
+          "sha256": "3add62329f1a32e41d6781601ecb6fde54706c1f831990087bbbaee379be9aff",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/110.json",
+          "bytes": 725147,
+          "sha256": "ff389a466521821deecb10cf42d37497f6e46e0ce0d856213f693f5f1bd5feeb",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/111.json",
+          "bytes": 645531,
+          "sha256": "8a3e19e336e64e6939dabc8ffc988124c0411b78587d64be8af48b03423bc125",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/112.json",
+          "bytes": 396186,
+          "sha256": "f5e5e6a29e455522caa9a77791c95aed251b151119fa446863d037bdebc3cf6c",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/113.json",
+          "bytes": 631178,
+          "sha256": "90426be2f6b91dfe4d5b198acf1dd05e10c3c35d3faa7e9a4e555d6c20cbff25",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/114.json",
+          "bytes": 839751,
+          "sha256": "8091ff3ce72da31b17091dfd3b27b44756534852bca9d2c942ffdee30f40ed6c",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/115.json",
+          "bytes": 221309,
+          "sha256": "610677979aece919ba0263ece8630017b097c5bf359e2a0986211ecafd93eb5e",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/116.json",
+          "bytes": 923148,
+          "sha256": "209c886166fbf31202e4b8663be9372ba5f712955712fe2ea6ec92b18bab9958",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/117.json",
+          "bytes": 925535,
+          "sha256": "82b6189af0aa6e5bd593c24f8df50484193d4e850343b5107640cdabb7965f9b",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/120.json",
+          "bytes": 837663,
+          "sha256": "38b64ec801ddfa7855444ecc514c933309b732339f2760586bf1d9c270685827",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/121.json",
+          "bytes": 286771,
+          "sha256": "147461c59bc92a46ca345e2fdc0aedea3e458f73f371f01427b76f4245c49b5a",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/122.json",
+          "bytes": 964374,
+          "sha256": "80a90c44a94ca6d440e04e26e51626508fe65d433d8a036b052216416faaabd6",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/124.json",
+          "bytes": 874727,
+          "sha256": "998da18f9bbf4e9344a2eb968440ec9f76e0fd73114d9b5a91d296847923218c",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/125.json",
+          "bytes": 923550,
+          "sha256": "25c2ec1a10df909969d2fd279cf831c14cc81fb36d51d89c919af1fdfaaed240",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/126.json",
+          "bytes": 952420,
+          "sha256": "c4093ca8b90466e74befe1be8fe887179ce2da4e7802da571ce8ed769493915d",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/127.json",
+          "bytes": 641805,
+          "sha256": "bbb1986ea394daada90c1d5886dbf86154cd532d5c36e072edfbaeae1fc56a21",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/128.json",
+          "bytes": 984618,
+          "sha256": "6b93fbb28e0a5a75be16e1c52d2f65f14f49371ee65b48eb02c67f1367a6df50",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/129.json",
+          "bytes": 804792,
+          "sha256": "51f31ed6d3887781d89ba759614b08ba83bebaad24b85348db8685ea311d889e",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/13.json",
+          "bytes": 609084,
+          "sha256": "338c4cf5f8d940ce7d130e02ff3645f81f709b1fc3c41d57786eeb9b2e032fb3",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/130.json",
+          "bytes": 1001596,
+          "sha256": "25f7e8b6a240cc1b334a5bde4bffe96dd5c9279ef0ce384b42773ee765ac21cf",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/131.json",
+          "bytes": 559596,
+          "sha256": "b645e9a083c02b4da5a4cab3181d3b11ede7af86b76ce64ff482f57c11cf6518",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/133.json",
+          "bytes": 975030,
+          "sha256": "f1590611369013caff51e65a0ef959e64e6690d1135e9354cc96e7d2fe65c7b9",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/134.json",
+          "bytes": 632801,
+          "sha256": "2dc416efd7f7757f0e27dffd777c4e7fa94b0aa02a86fac885c0bfb5948fdc14",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/135.json",
+          "bytes": 849252,
+          "sha256": "2620d40071e328aa976ceefb71bab57ad3520db46b7638c4e45ed61ed1dc0623",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/136.json",
+          "bytes": 796211,
+          "sha256": "00cface377151ed37d7a076f5b7a3f61faf5221852765bca8029de14e243fcff",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/137.json",
+          "bytes": 77503,
+          "sha256": "edab1577ee1333db48f42c7e1f7c21df8ff2a6c3fdf3c61a9965febae61ed0ec",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/138.json",
+          "bytes": 755683,
+          "sha256": "3a85b1ffcabc2d602c6caf978cbb4f003cc192842f096a5f8d399826ce36e07a",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/139.json",
+          "bytes": 803028,
+          "sha256": "1026a2f33d8223e0c20925a65c34087282edd6207ab368eb86b4c8c4671b4120",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/140.json",
+          "bytes": 538491,
+          "sha256": "7fa36039cc32fa5b844ca1fcf92c2fc3bebcfbe86ab81f1af73dae78ff9e1f62",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/141.json",
+          "bytes": 527112,
+          "sha256": "4064b91eada466de7a1b958c1bb0fd17bb0b4d9bba8d12897bf7c7f015f7e5be",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/142.json",
+          "bytes": 570007,
+          "sha256": "84246fe11c7e146a67f4c66a637334104b9b367e6faa1a3b5914a26bd8023b17",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/143.json",
+          "bytes": 275850,
+          "sha256": "48d0d2de9949c1f47449bf4eea510f75195ffc9332b7b89d01fe24a7d235471c",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/144.json",
+          "bytes": 504426,
+          "sha256": "3e6a197b17ba5478c9e78697972237304c2dd5267e754eed2a07b552105f5f42",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/150.json",
+          "bytes": 684084,
+          "sha256": "431ff697ba65ed510e1ce7ba557cf7ede425ce3359ac77504f39f17cc92564a9",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/151.json",
+          "bytes": 528146,
+          "sha256": "37c2e868d260901935cea92d8a67f685b0cc2eecb295e7301debc8b21c9f5106",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/152.json",
+          "bytes": 524855,
+          "sha256": "8ce6e6255c872de124beed2e5d291c9d84ab0d44ba1371e3d477ad4f5b9567d8",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/155.json",
+          "bytes": 361167,
+          "sha256": "b82042145faca3cf1e2d260dd9393306c973c7214e78495ee6ec2a39d45e087e",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/156.json",
+          "bytes": 373141,
+          "sha256": "1e8672ea5c64b5f72e5258c6a8c3399c9ee5051e462e810915df1c5f66d54a11",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/160.json",
+          "bytes": 81544,
+          "sha256": "fa49ac83a9b344659717482ea2276ea99201baa5b84e573182eeb68ababb4a80",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/161.json",
+          "bytes": 155179,
+          "sha256": "e8762028162ca4abadc8e075706d689fc60a597be30c1d8546f8ab015f67539d",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/162.json",
+          "bytes": 115576,
+          "sha256": "19446198716f4fe0e66d70007e80fea4e065bad553cd3daf1329e497e5b02043",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/163.json",
+          "bytes": 377581,
+          "sha256": "4f5d30b7c1e601874ecc5cffce184e87e61a4e271ade3b7741257e341221d4b0",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/164.json",
+          "bytes": 302354,
+          "sha256": "f6fb90c2c65b1582044b25699544cce7f385f1e7411bf9e6a3323d5db089d1a3",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/166.json",
+          "bytes": 619822,
+          "sha256": "0499691cdfb66028377902bb0453d3b6e8d300f9d158d6b020930fca3457d5c1",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/167.json",
+          "bytes": 628500,
+          "sha256": "2f4d4221ec0673a787645c3d64195023f8a6e8f4cc31ea6f16c9294ac16fa10a",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/168.json",
+          "bytes": 909039,
+          "sha256": "9f099f548f9c1c04fd8a7d7aece4f1b0b32a7820d8adb7be15ddeeb542c7cbe4",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/169.json",
+          "bytes": 365972,
+          "sha256": "bc6811b754d2613ee012509c3fc6a6c9535bbc2512be81315be43ecec13eae37",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/218.json",
+          "bytes": 343631,
+          "sha256": "338fbdbb031af7d24458cff6941503f141c4d6f2b5ae6729c8d537c30fc6d378",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/219.json",
+          "bytes": 715490,
+          "sha256": "916968316b9488c6ae5b1ccd4fa6a3ca0ad71e3e5fddf0d715eb2923dcfcc896",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/220.json",
+          "bytes": 795408,
+          "sha256": "89318e394e211be3dde1d7eff69a11c18613b23f4ce5fdd2a74936d83cee4f1b",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/222.json",
+          "bytes": 566950,
+          "sha256": "b6fede0b07bf67bb47ce48a0e41b6f4c98a057a720d4c270a3e129a199dc82a7",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/223.json",
+          "bytes": 200600,
+          "sha256": "771c3f2bc8305c8678e38d7149705a89c54bb357caacf8c1b5e30042cadb5de0",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/224.json",
+          "bytes": 205369,
+          "sha256": "271d0f2740275f5d89eee9868ce4bccf61590acf8b50c5f6a9fbe74e7a39480e",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/225.json",
+          "bytes": 838869,
+          "sha256": "76d7ba30196c8bc5a6de26bb24afb1aa31d23cc8d85868cb79ee409b08417a5e",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/226.json",
+          "bytes": 675733,
+          "sha256": "53c88adddea0c45b45b81d74ee95d2ad55e507a707c3902abf94de58cea6a76c",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/227.json",
+          "bytes": 282835,
+          "sha256": "50b68d634cc1d8ef74c088da63ed9699f9b5b3cdbbc90cb891bc943235c00323",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/238.json",
+          "bytes": 552029,
+          "sha256": "ec457c26d7c8ff8bfb5fcce2824a5ebf2e09cbd908c6a62b357e081dbe89683e",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/239.json",
+          "bytes": 906787,
+          "sha256": "75407346d64bf77a9493a365b141ead611d7e3a8910aa3952e85062427516d37",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/240.json",
+          "bytes": 673063,
+          "sha256": "07d9da21e2e75eeb296c45090c518ff7ba52d6f9a9d26382d754232a95f97410",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/241.json",
+          "bytes": 823051,
+          "sha256": "39069af981ee3a8ccda2b70714bfe426ecff81e771853145239d50ffb385c9d7",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/313.json",
+          "bytes": 888632,
+          "sha256": "1a0219acfe7516e7fc76ac0875d76aba490227aee101d24de2b4b1667b0e77c9",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/316.json",
+          "bytes": 509676,
+          "sha256": "aea7aae344a3b6f6a5beeb1989a06d032a7271f5b73010fe92e3f91a470c2cbb",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/400.json",
+          "bytes": 399390,
+          "sha256": "ac1bba53b7a24ca115514c9cfc953136c545a85855499a356fa1721e48fc1988",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/401.json",
+          "bytes": 169219,
+          "sha256": "8b2af03940cc94d0f1889bc583e5114c66b54af4ac45fd33773bb8804ea88152",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/402.json",
+          "bytes": 502998,
+          "sha256": "ec2e6d5dca694851b2210c0e7d010100514070f19db96a03107a34beaee5021b",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/403.json",
+          "bytes": 639851,
+          "sha256": "bed9a83045d97e766dfb53dbc273f783789d61dfa15a82261b40b36075e9f371",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/405.json",
+          "bytes": 935537,
+          "sha256": "f2227e2a73aff2132dbf78075b3b93e2fe2cd680c20e42af0034d9a26828e906",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/407.json",
+          "bytes": 968059,
+          "sha256": "076b13aa53acd3a6848fe62220bb742d2487c3f6d174c5aa48bcb8ac6edb6d21",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/726.json",
+          "bytes": 210389,
+          "sha256": "cd5f0e0b18434cb6bceddaf3bd1165401e99ab9bcbcb91416e681518bed2d7df",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/728.json",
+          "bytes": 546118,
+          "sha256": "4a7ed580f857d0edd44459356eac89480e4c372f82dbcb627caf8f55359abf2c",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/730.json",
+          "bytes": 463555,
+          "sha256": "280712a0cc9680858c1636ef4e5b641af6af76e8c79d298fea636016a73e2913",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/731.json",
+          "bytes": 259659,
+          "sha256": "46f05d4b2339734450beb2cc7bacdb4f3d8126382b41cba800ad56aa0cc0d066",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/732.json",
+          "bytes": 111415,
+          "sha256": "7dc7041d843a24963c9a6b8d4c4e3c6c11e296d99822a37b0450baf9cf6f2011",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/733.json",
+          "bytes": 317448,
+          "sha256": "9e21edc9a999644cc843160cf06177df9d069e02fcdaac28afb748042d38329d",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/734.json",
+          "bytes": 520636,
+          "sha256": "29d7d68a3ce1099807034494bff3480ee2837707d54c2a82c30495453c3b84e1",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/735.json",
+          "bytes": 158763,
+          "sha256": "5a44dc720b4ed39c8e922dd58eaa3d6021b5004cf2beb5000cfcbc79278f1cc5",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/736.json",
+          "bytes": 568063,
+          "sha256": "73e6bf3d9abcaeec741c05faac40eb594f3913702463ec55f794355f62be5b1d",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/737.json",
+          "bytes": 237684,
+          "sha256": "f3bf2129420f95b8a6ede85efc5f47a5b9ed2f3457508ed0fb02ef4ec6a98a0b",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/738.json",
+          "bytes": 212084,
+          "sha256": "b84337e247392de75944dbb4db1cda5b2f2d548955772f326c79f9d939975242",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/739.json",
+          "bytes": 218599,
+          "sha256": "83e8efb2783f57d4b7420da851e5c974418f05f1d6b0b9d9842488961260a268",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/740.json",
+          "bytes": 209813,
+          "sha256": "bcdf6f560f420787c296ef00a5bccb793eb0f8db557b815a1e0ec24a02e11a66",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/741.json",
+          "bytes": 241617,
+          "sha256": "c33e41cee876c36081a46daf5f16f650f9cc60f850d28267664f711b968765c6",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/742.json",
+          "bytes": 181388,
+          "sha256": "0318a35133c21c55694df30d60ce77482189cbd549171ecfa52be6f8dfe008e9",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/743.json",
+          "bytes": 236869,
+          "sha256": "7faf85c5113f6cf9af8485b7779d0000b2556d6fe752abd181b1807e84eb814b",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/81.json",
+          "bytes": 878070,
+          "sha256": "847d0034b191ec3006e8afece3cd2f44df5b1f7f1c86c16ef9bc8bab5ff8f7d5",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/86.json",
+          "bytes": 813210,
+          "sha256": "48bda9cc046efd57dfa6b21a3f1487cb9d9338a69fa81586432394e188469753",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/87.json",
+          "bytes": 726001,
+          "sha256": "4bb02891e85292fee42d90051ad17b4ad6df46018563c29cc24a213a401c7682",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/98.json",
+          "bytes": 880084,
+          "sha256": "233922bb67937b6e2b4acc559875ac19f79759b4826759b62f0cc19b0b0d85da",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/pne-volumes/99.json",
+          "bytes": 774279,
+          "sha256": "ac8e98aa836f5173a55cd1bd5d55c4fbfffdfa4ca5093f5ec1677d9e8f72af0e",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/abruzzo.json",
+          "bytes": 3853703,
+          "sha256": "fe7af7e1473cf33ced04ed33472406dad6545e19c313862fd128a4101e935953",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/basilicata.json",
+          "bytes": 853248,
+          "sha256": "c4ca52d8fb6c36b5b9a0dd7b1013e240fd7340dd9d8a5cf7de91b2e54232546b",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/calabria.json",
+          "bytes": 4684423,
+          "sha256": "2c200d0c020ae2e2b73c474abac074f185b13794621e525f73532e38f6985110",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/campania.json",
+          "bytes": 16684206,
+          "sha256": "1812237a53ffcc28e309f174c7e929a8c52a5e2c8efaa344d49d3c4574f76171",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/emilia-romagna.json",
+          "bytes": 8906740,
+          "sha256": "1c95d5518196da97d342000b51ea5f2c88ece10e59fc9436c9d93841102558e8",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/friuli-venezia-giulia.json",
+          "bytes": 2486350,
+          "sha256": "c797908a5e9a6f1d22b50d61ca9aac915dad39dd00f5fbbb2c20bed02e19ceec",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/lazio.json",
+          "bytes": 11851012,
+          "sha256": "0aa47b4834a18662e27b0d6f1c51b6d4e82b74ff22b3fd0283c1c38717b745ea",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/liguria.json",
+          "bytes": 403554,
+          "sha256": "59160aa5a01ca7cf1624b955717fc2bbd3a00d7ec43c1a9f5990691f362fdb96",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/lombardia.json",
+          "bytes": 20517752,
+          "sha256": "c8fd0801d14d3e0be0252ee463f211c7a5528642ea42a1f35532349f86621d8d",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/marche.json",
+          "bytes": 4737556,
+          "sha256": "001958bc07d8d93932ae291f0dbc43d8c7a7b5dac29e36c40f33e62999c7dd64",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/molise.json",
+          "bytes": 1299940,
+          "sha256": "cfdf540f3d5645af6407082fd5abc407ecb1650b9022fba873c78f23044c1bd9",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/p-a-bolzano.json",
+          "bytes": 892596,
+          "sha256": "d8f7af9e96dc9a07b3594160f255ce1858f467cc3e7e483b793917717262fa5d",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/p-a-trento.json",
+          "bytes": 1198243,
+          "sha256": "5b326711db49e6f762e0b0df0f2062c4a2171b1dd99e258ec0d5b34978b9d3c2",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/piemonte.json",
+          "bytes": 7610407,
+          "sha256": "69b12f70cd91b8c98d311328144c5ce86f6484d4a24ca747f3d5bd6a705f86ea",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/puglia.json",
+          "bytes": 10367618,
+          "sha256": "7c5bb6cde0305376cbde7ddd962f4251553b2533977484d91aaaf2e95498ffbb",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/sardegna.json",
+          "bytes": 5106925,
+          "sha256": "9ec85a9751be3f9cd7a413ca86e4b356b1c8a5453033f454282ef46f4bfd066f",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/sicilia.json",
+          "bytes": 11649499,
+          "sha256": "291c71a0e0713b7947494eef3d6490963b7702baddcf88b71b04b97c1e1fa075",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/toscana.json",
+          "bytes": 8391052,
+          "sha256": "943ba147c773be041f99fb6ae5f6f56560fd2a6ebfe201a13ee78ec1600d0b29",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/umbria.json",
+          "bytes": 2087162,
+          "sha256": "cd0384794b03ac598c4cc61b7f82cc8edc4219cccd5a1952949d1e85a6005bd3",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/valle-d-aosta.json",
+          "bytes": 287223,
+          "sha256": "c57a4e42610180465746146247f4b3284f096b4733dd429b0368747a89e9a7e7",
+          "verified": true
+        },
+        {
+          "key": "sanita-italia/waiting-structures/veneto.json",
+          "bytes": 8831827,
+          "sha256": "6bbbf8059ef51cff8aed850b20d14cac26119f761ceaa626e30f44fa8a1ec110",
+          "verified": true
+        }
+      ],
+      "endpoints": [
+        {
+          "url": "https://data.nazarenolecis.com/sanita-italia/dashboard.json",
+          "status": 200,
+          "bytes": 99391362,
+          "sha256": "28e8a282ed77d31b0e8a9a69ce439f2ba543dfb070d17bc340cd955c8d73f830",
+          "cors": "https://www.nazarenolecis.com"
+        },
+        {
+          "url": "https://data.nazarenolecis.com/sanita-italia/health-system.json",
+          "status": 200,
+          "bytes": 4712782,
+          "sha256": "b29567734c473d4e092c020c926170b545b1ea5d463921d5d58c027f08406c9c",
+          "cors": "https://www.nazarenolecis.com"
+        },
+        {
+          "url": "https://data.nazarenolecis.com/sanita-italia/pne-volumes/728.json",
+          "status": 200,
+          "bytes": 546118,
+          "sha256": "4a7ed580f857d0edd44459356eac89480e4c372f82dbcb627caf8f55359abf2c",
+          "cors": "https://www.nazarenolecis.com"
+        },
+        {
+          "url": "https://data.nazarenolecis.com/sanita-italia/waiting-structures/sardegna.json",
+          "status": 200,
+          "bytes": 5106925,
+          "sha256": "9ec85a9751be3f9cd7a413ca86e4b356b1c8a5453033f454282ef46f4bfd066f",
+          "cors": "https://www.nazarenolecis.com"
+        }
+      ]
+    },
+    "performance": [
+      {
+        "version": "baseline",
+        "main_chart_ready_seconds": 8.22,
+        "main_json_bytes": 94635642
+      },
+      {
+        "version": "updated",
+        "main_chart_ready_seconds": 7.97,
+        "main_json_bytes": 99391232
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "id": "salary",
+      "label": "Retribuzioni per specializzazione",
+      "reason": "Le definizioni del personale praticante non coincidono con il personale dipendente del SSN; occorre un'integrazione distinta del Conto Annuale RGS.",
+      "source_url": "https://contoannuale.rgs.mef.gov.it/"
+    },
+    {
+      "id": "age_spending",
+      "label": "Spesa effettivamente destinata agli over 65",
+      "reason": "La spesa complessiva divisa per gli over 65 e una normalizzazione demografica, non una ripartizione della spesa per eta.",
+      "source_url": "https://data.worldbank.org/indicator/SH.XPD.GHED.PP.CD"
+    },
+    {
+      "id": "fse_completeness",
+      "label": "Completezza effettiva dei documenti FSE",
+      "reason": "L'API pubblica verifica disponibilita delle tipologie documentali, non quota di referti effettivamente caricati o interoperabilita clinica.",
+      "source_url": "https://monitopen.fse.salute.gov.it/documentservices/"
+    },
+    {
+      "id": "emergency_codes",
+      "label": "Codici azzurro e arancione per PS",
+      "reason": "La fonte TrovaStrutture continua a pubblicare permanenza media per rosso, giallo, verde e bianco; non espone questi due codici separatamente.",
+      "source_url": "https://trovastrutture.agenas.it/wp-json/agenas/v1/api-list-indicatori?term=Pronto%20soccorso%3B%20Emergenza%3B%20Dea&lang=ita"
+    }
+  ],
+  "limits": [
+    "Regional nursing/midwifery data remain historical; actual observation dates are displayed.",
+    "Whole-SSN expenditure does not provide clinical unit costs.",
+    "No patient origin-destination matrix is inferred from net economic balances.",
+    "FSE availability of document types is not clinical-document completeness.",
+    "PNLA booking and proposed-availability indicators do not establish the share of care actually delivered within priority deadlines.",
+    "The legacy main JSON remains large; no complete architectural redesign was performed."
+  ],
+  "repositories": {
+    "agenas": "https://github.com/NazarenoLecis/Agenas",
+    "pipeline": "https://github.com/NazarenoLecis/nazarenolecis-data-pipeline",
+    "website": "https://github.com/NazarenoLecis/NazarenoLecis.github.io"
+  },
+  "dashboard_url": "https://www.nazarenolecis.com/dashboard/sanita-italia/"
+}

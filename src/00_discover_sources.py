@@ -74,7 +74,7 @@ def extract_links(source):
             "source_page_url": source_url,
             "found_url": absolute_url,
             "file_extension": extension,
-            "link_text": link.get_text(" ", strip=True),
+            "link_text": " ".join(link.get_text(" ", strip=True).split()),
             "checked_at": checked_at,
             "status_code": status_code,
             "content_type": content_type,

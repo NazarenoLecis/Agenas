@@ -183,7 +183,7 @@ def fetch_ps_indicator_rows(indicator_code):
 def ps_structure_key(row):
     code = clean_text(row.get("cod_agenas"))
     if code:
-        return code
+        return str(row.get("anno") or "") + "|" + code + "|" + clean_text(row.get("cod_istituto")).ljust(8, "0")
     institute = clean_text(row.get("cod_istituto"))
     if institute:
         return institute

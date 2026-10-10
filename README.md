@@ -65,6 +65,40 @@ La pipeline crea o aggiorna cataloghi, discovery dei link, validazione dei link,
 
 ## Output principali
 
+### Risorse, accesso e qualita del sistema sanitario
+
+I moduli `56`, `58`-`63` aggiungono fonti WHO/World Bank, Eurostat, Ministero
+della Salute, ONS e AGENAS. Mantengono distinte spesa pubblica e totale,
+PPP correnti ed euro reali, personale praticante e abilitato, adesione e copertura
+degli screening, consenso FSE e uso effettivo. I denominatori regionali storici
+usano lo stesso anno dei dati sanitari; i valori mancanti restano nulli.
+
+Gli output in `outputs/dashboard_data` sono `health_system.json`,
+`national_services.json`, `screening.json`, `lea.json`,
+`historical_denominators.json`, `workforce_detail.json` e `concentration.json`.
+Le osservazioni, le definizioni e le fonti sono esportate anche in CSV e JSON
+in `data/processed/health_system`. Date, unita, numeratore, denominatore,
+limitazioni e stato di validazione accompagnano ogni indicatore.
+
+Il modulo LEA legge il rapporto ufficiale con un normale browser Edge quando
+il portale richiede JavaScript. Installare Edge e la dipendenza `playwright`.
+La tabella primaria verificata e in `data_catalog/lea_2024_verified.csv`;
+un cambio dell'immagine della tabella interrompe la pubblicazione per revisione.
+Le immagini ONS e l'estrazione OCR sono conservate negli input grezzi; le celle
+non riconosciute sono verificate nella fonte e non vengono stimate.
+
+Per verificare il payload pubblico, compresi tutti i file separati:
+
+```bash
+python -m pytest tests -q
+python src/57_dashboard_audit.py
+```
+
+I test del browser sono in `tests/verify_sanita_browser.py` e richiedono il sito
+locale sulla porta 8030. Il flusso di pubblicazione resta Agenas, data pipeline,
+Cloudflare R2, sito: il nuovo payload `sanita-italia/health-system.json` e caricato
+separatamente, senza aggiungere le nuove osservazioni al JSON principale.
+
 Dopo l'esecuzione della pipeline, controllare soprattutto:
 
 ```text

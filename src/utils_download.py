@@ -10,11 +10,31 @@ from pathlib import Path
 from datetime import datetime
 import hashlib
 import requests
+import os
+import subprocess
+import tempfile
 
 
 DEFAULT_HEADERS = {
     "User-Agent": "agenas-health-data-analysis/0.1"
 }
+
+
+def fetch_official_bytes(url, timeout=60):
+    try:
+        response = requests.get(url, timeout=timeout, headers=DEFAULT_HEADERS)
+        response.raise_for_status()
+        return response.content
+    except requests.RequestException:
+        if os.name != "nt":
+            raise
+        with tempfile.TemporaryDirectory(prefix="health_source_") as temporary:
+            target = Path(temporary) / "source.bin"
+            safe_url = url.replace("'", "''")
+            safe_target = str(target).replace("'", "''")
+            command = "$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -UseBasicParsing -Uri '" + safe_url + "' -OutFile '" + safe_target + "' -TimeoutSec " + str(timeout)
+            subprocess.run(["powershell", "-NoProfile", "-Command", command], check=True, capture_output=True, timeout=timeout + 15)
+            return target.read_bytes()
 
 
 def compute_sha256(path):

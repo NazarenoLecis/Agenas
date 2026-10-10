@@ -68,3 +68,20 @@ SOURCES = [
     {"source_id": "siope_ssn_movimenti_cassa", "provider": "SIOPE", "dataset_name": "Movimenti di cassa enti SSN", "theme": "health_expenditure", "source_page_url": "https://www.siope.it/Siope/", "download_url_csv": "", "download_url_json": "", "download_url_xml": "", "access_type": "web_page", "license": "da_verificare", "redistribution_allowed": "unclear", "output_subfolder": "siope/ssn/movimenti_cassa", "enabled": False},
     {"source_id": "aifa_osmed", "provider": "AIFA", "dataset_name": "Rapporti OsMed e farmaci", "theme": "pharmaceutical", "source_page_url": "https://www.aifa.gov.it/rapporti-osmed", "download_url_csv": "", "download_url_json": "", "download_url_xml": "", "access_type": "manual_review", "license": "da_verificare", "redistribution_allowed": "unclear", "output_subfolder": "aifa/osmed", "enabled": False},
 ]
+
+# These APIs and reports are acquired by their dedicated health-system modules.
+for source_id, provider, name, theme, url in [
+    ("who_ghed_worldbank", "WHO / World Bank", "Health expenditure and demographic normalisation", "health_expenditure", "https://api.worldbank.org/v2/country/ITA/indicator/SH.XPD.GHED.PP.CD?format=json"),
+    ("eurostat_sha", "Eurostat", "SHA 2011 expenditure by financing scheme and function", "health_expenditure", "https://ec.europa.eu/eurostat/databrowser/view/hlth_sha11_hchf/default/table?lang=en"),
+    ("eurostat_workforce", "Eurostat / OECD / WHO", "Practising, active and licensed healthcare personnel", "workforce", "https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_prs2/default/table?lang=en"),
+    ("eurostat_unmet_care", "Eurostat EU-SILC", "Unmet medical needs by reason and income", "waiting_times", "https://ec.europa.eu/eurostat/databrowser/view/hlth_silc_08/default/table?lang=en"),
+    ("eurostat_avoidable_mortality", "Eurostat", "Age-standardised treatable and preventable mortality", "hospital_activity", "https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_apr/default/table?lang=en"),
+    ("ons_screening_2025", "Osservatorio Nazionale Screening", "Regional cancer screening invitations 2025", "risk_factors", "https://www.osservatorionazionalescreening.it/content/la-diffusione-degli-screening-oncologici-italia-nel-2025"),
+    ("ministry_nsg_2024", "Ministero della Salute", "NSG CORE 2024 scores by macroarea", "hospital_activity", "https://www.salute.gov.it/new/sites/default/files/sintesi_CORE_NSG_2024.pdf"),
+    ("agenas_dm77_2025", "AGENAS", "Community centres and hospitals at 31 December 2025", "services", "https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf"),
+    ("ministry_fse_api", "Ministero della Salute / DTD", "FSE use, consent and available document types", "services", "https://monitopen.fse.salute.gov.it/usage"),
+]:
+    SOURCES.append(dict(source_id=source_id, provider=provider, dataset_name=name, theme=theme,
+                        source_page_url=url, download_url_csv="", download_url_json="", download_url_xml="",
+                        access_type="dedicated_api_module", license="source_terms", redistribution_allowed="unclear",
+                        output_subfolder="health_system/" + source_id, enabled=False))
