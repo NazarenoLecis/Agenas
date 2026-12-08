@@ -215,3 +215,21 @@ il valore si ferma al 100%. A livello nazionale AGENAS pubblica la media dei
 Le prenotazioni PNLA si riferiscono ai primi nove mesi di ciascun anno. Il dato
 sugli infermieri riguarda chi presta assistenza diretta per 1.000 abitanti, mentre
 gli organici pubblici del simulatore derivano dalle rilevazioni del Ministero.
+
+### Accesso alle cure
+
+Il modulo 66 genera `riforma-sanitaria-accesso-v1.json` e il CSV corrispondente
+dalla tabella `waiting_lists_pnla_monthly` di `dashboard.json` nella pipeline.
+
+```sh
+python src/66_reform_access.py
+```
+
+Con `--dashboard` si può usare una copia locale della rilevazione del 10 ottobre
+2026. Per la prima visita cardiologica in classe B (10 giorni) l’estratto
+include i mesi da gennaio ad agosto 2026, con tutti i 21 territori presenti.
+A settembre era presente solo la Basilicata. La prima data disponibile e quella
+accettata misurano due momenti distinti della prenotazione. Il file riporta
+anche la figura 6 del monitoraggio DM 77 e i tempi medi del Policlinico Tor
+Vergata pubblicati dalla Regione Lazio. Il dato sulla visita precede gli
+accertamenti. Quello sul ricovero riguarda un sottogruppo. Le medie non si sommano.
