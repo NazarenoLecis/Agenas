@@ -188,3 +188,30 @@ data/                                    dati grezzi e processati generati local
 outputs/                                 tabelle, grafici, report e JSON per dashboard
 notebooks/                               notebook di esplorazione e analisi
 ```
+
+### Dati osservati per Riforma della sanità
+
+Il modulo 65 integra gli output pubblicati dei moduli 56, 58 e 63 con le nuove
+rilevazioni AGENAS. Usa il file `health-system.json` della pipeline come base
+storica. Il modello di costo di Nazareno Lecis resta separato da queste serie.
+
+Con Python 3.10 e Poppler (`pdftotext`), eseguire dalla radice di Agenas
+
+```bash
+python src/65_reform_evidence.py
+```
+
+Per cambiare i percorsi usare `--health-system`, `--inputs` e `--out`.
+Per una verifica senza rete la cartella di input deve contenere `report.pdf`
+(DM 77, giugno 2026), `attese.pdf` (PNLA, settembre 2026) e `pne.pdf`
+(PNE 2026, attività 2025). Il modulo controlla le impronte delle pubblicazioni,
+riconcilia le tabelle territoriali e genera CSV e JSON in `outputs/dashboard_data`.
+La pipeline li importa con `scripts/prepare_riforma_evidenze.py`.
+
+La colonna `standard` della tabella 11 misura il raggiungimento dello standard di
+una unità di cure palliative domiciliari ogni 100.000 abitanti. Per ciascun territorio
+il valore si ferma al 100%. A livello nazionale AGENAS pubblica la media dei
+21 valori territoriali. La quota di pazienti assistiti richiederebbe un altro denominatore.
+Le prenotazioni PNLA si riferiscono ai primi nove mesi di ciascun anno. Il dato
+sugli infermieri riguarda chi presta assistenza diretta per 1.000 abitanti, mentre
+gli organici pubblici del simulatore derivano dalle rilevazioni del Ministero.

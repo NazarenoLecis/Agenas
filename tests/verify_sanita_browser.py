@@ -62,7 +62,10 @@ def main():
             assert lea["x"][lea["y"].index("Calabria")] == 52
             select(page, "#hs_community_metric", "community_full")
             community = chart(page, "#hs_community_chart")["data"][0]
-            assert community["x"][community["y"].index(italy)] == 66
+            assert community["x"][community["y"].index(italy)] == 1283
+            select(page, "#hs_community_year", "2025")
+            prior = chart(page, "#hs_community_chart")["data"][0]
+            assert prior["x"][prior["y"].index(italy)] == 66
             select(page, "#hs_digital_metric", "fse_consent")
             digital = chart(page, "#hs_digital_chart")["data"][0]
             assert digital["x"][digital["y"].index("Sardegna")] == 32.2
